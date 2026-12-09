@@ -2,6 +2,10 @@
 
 An experimental combined SIO SD-card disk emulator and General MIDI file player for the Atari 65XE and 130XE (XL compatibility is a future test target), using the Atari Serial Input/Output (SIO) bus and a Raspberry Pi Pico 2.
 
+## Long-term goal: MIDI Music Workstation
+
+Inspired by the [original Atari Music Composer](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-music-composer-15784), the project will evolve from a MIDI file player into a keyboard-driven composition and sequencing workstation. All musical sound is produced by external General MIDI instruments; POKEY continues to handle SIO communications only. Phrase-based composition, notation, arrangement, GM instrument selection and Standard MIDI File export are planned. See the [workstation design proposal](docs/workstation.md). Existing hardware and player milestones remain the foundation.
+
 ## Architecture
 
 Atari SIO -> Pico 2 dispatcher -> virtual ATR disks on SPI MicroSD and native USB MIDI host -> LEKATO -> Roland SC-55 (GM1).
