@@ -8,9 +8,17 @@ Brad Stewart's original Atari Music Composer (CXL4007, dated 1979) introduced an
 - [Atari Music Composer workflow and history](https://atari8.com/software/atari-music-composer)
 - [Historical Atari MIDI interfaces](https://www.atarimania.com/machines/atari-400-800-xl-xe/faq/55)
 
+## Additional development references
+
+- [6502.org tutorials](https://6502.org/tutorials/) — assembly techniques and optimisation reference.
+- [Atari 8-bit computers](https://en.wikipedia.org/wiki/Atari_8-bit_computers) — hardware overview; use Atari technical documentation for register-level implementation.
+- [sequeNES by jtfmumm](https://github.com/jtfmumm/sequeNES) — GPL-2.0 6502 assembly NES sequencer; inspiration for interactive step editing, scale selection, randomisation, inversion and reversal. NES display, controller and audio code are platform-specific. Reference only; no source imported.
+
 ## User interface (proposal)
 
-A keyboard-first, native Atari blue-screen style application. Start with a text/character-mode file browser, transport and channel mixer, then a phrase editor with note name, octave, duration, velocity and rests, then graphical staff and piano-roll views. Retain a single editable phrase/measure window on the Atari to limit memory consumption. Provide audition, insert/delete, copy, repeat, transpose, quantise, mute/solo, instrument selection, tempo and panic. Eventually offer 16 MIDI channels, 128 GM1 melodic programs and channel 10 percussion; track and phrase counts are separate from channels and depend on memory limits. Actual simultaneous polyphony is synthesiser dependent. Begin with the 64 KiB 65XE baseline; 130XE extended memory is optional. PAL/NTSC must not change musical timing.
+Tracker-first direction: use a compact native Atari character-mode pattern editor, followed by a graphical piano roll sharing the same polyphonic timestamped note model. Conventional staff notation is optional and deferred. Start with two visible full-width tracks on a 40-column display, bank/scroll to others; evaluate denser four-track layouts with a custom font. Use keyboard controls available on the 65XE. Provide 16/32/64/128-row patterns, pattern order, note duration, velocity and MIDI effects. Tracker quantisation is a view/edit operation, not a destructive constraint on imported MIDI. Optional creative tools inspired by sequeNES: scale-constrained entry, deterministic seeded randomisation, inversion, reversal and transpose; support undo and protect percussion from inappropriate pitch transforms.
+
+A keyboard-first, native Atari blue-screen style application. Start with a text/character-mode file browser, transport and channel mixer, then a tracker with note name, octave, duration, velocity and rests, followed by a graphical piano-roll view. Retain a single editable phrase/measure window on the Atari to limit memory consumption. Provide audition, insert/delete, copy, repeat, transpose, quantise, mute/solo, instrument selection, tempo and panic. Eventually offer 16 MIDI channels, 128 GM1 melodic programs and channel 10 percussion; track and phrase counts are separate from channels and depend on memory limits. Actual simultaneous polyphony is synthesiser dependent. Begin with the 64 KiB 65XE baseline; 130XE extended memory is optional. PAL/NTSC must not change musical timing.
 
 ## Architecture
 
@@ -26,7 +34,7 @@ A project has tempo, time signature, tracks, reusable phrases, and arrangement r
 2. Integrate the native Pico MIDI host, play/stop/panic and direct SD SMF playback.
 3. Build Atari MIDIPLAY.XEX: browser, transport, status, channel/GM instrument view.
 4. Add a compact step-entry phrase editor, audition, arrangement/repeat/transpose and playback; extend the private SIO protocol with versioned, bounded editing/preview commands after diagnostic validation.
-5. Implement safe project save/load and SMF export, then graphical staff, piano roll and mixer.
+5. Implement safe project save/load and SMF export, then graphical piano roll and mixer; staff notation optional.
 6. Optional later MIDI IN from a keyboard (e.g. Roland GAIA SH-01), recording, quantisation, visualiser and 130XE optimisations.
 
 No composer features or new protocol commands are implemented by this document. Device address, wire protocol, buffer sizes, UI and editor representation remain subject to testing. Keep native USB host rather than introducing an additional microcontroller or LCD.
