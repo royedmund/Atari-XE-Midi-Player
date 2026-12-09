@@ -42,7 +42,11 @@ SIO diagnostic source and standalone read-only ATR geometry helper with unit-tes
 
 ## References
 
-- [A8 Pico SIO (GPL-3.0; reference only)](https://github.com/woj76/a8-pico-sio)
+- [A8 Pico SIO by woj76 (GPL-3.0; reference only)](https://github.com/woj76/a8-pico-sio) — primary inspiration for a low-component-count Pico-based SIO peripheral. Its documentation covers Pico 2, UART-based SIO, FAT32 SD storage, ATR/XEX loading and a Schottky diode approach to shared-bus operation.
+- [A8 Pico SIO development discussion on AtariAge](https://forums.atariage.com/topic/368839-new-project-pico-based-sio-device/) — author and community discussion of SIO timing, hardware and implementation.
+
+Our initial prototype will omit the display, buttons and cassette/turbo support. The upstream design is a hardware reference, not a validated circuit for this project; retain the existing SIO electrical protection and independent power requirements until the interface has been checked. No upstream source code is being incorporated by this documentation update.
+
 - [SIO2SD hardware](https://sio2sd.org/hardware/index.html)
 - [ATR format](https://x868k.com/retro/a8/atr.html)
 
