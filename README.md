@@ -1,12 +1,14 @@
 # Atari XE MIDI Player
 
-An experimental General MIDI file player for the Atari 65XE and 130XE (XL compatibility is a future test target), using the Atari Serial Input/Output (SIO) bus and a Raspberry Pi Pico 2.
+An experimental combined SIO SD-card disk emulator and General MIDI file player for the Atari 65XE and 130XE (XL compatibility is a future test target), using the Atari Serial Input/Output (SIO) bus and a Raspberry Pi Pico 2.
 
 ## Architecture
 
-Atari DOS / MIDIPLAY.XEX -> addressed SIO peripheral (19,200 baud, 8N1) -> Pico 2 MIDI engine -> native USB MIDI host -> LEKATO USB-MIDI -> Roland SC-55 (GM1).
+Atari SIO -> Pico 2 dispatcher -> virtual ATR disks on SPI MicroSD and native USB MIDI host -> LEKATO -> Roland SC-55 (GM1).
 
-The Atari selects and uploads a Standard MIDI File in small blocks. The Pico is intended to buffer the file, merge tracks, apply tempo changes and schedule playback independently. Reuse of the existing native RP2350 host and MIDI scheduler is planned, not yet integrated.
+Core 0 owns the SIO bus and FAT32 filesystem. Core 1 owns MIDI scheduling and native USB host. Load MIDI from SD into a bounded buffer before playback; avoid simultaneous filesystem calls from both cores. Preserve the original block-upload protocol as an optional fallback. One combined firmware is the target; storage and MIDI integration are not implemented yet.
+
+See [hardware plan](docs/hardware.md), [storage plan](docs/storage.md), [SIO protocol](docs/sio-protocol.md) and [build instructions](docs/build.md).
 
 Related projects:
 - [TRS-80 Model III MIDI Workstation](https://github.com/royedmund/TRS-80-Model-III-Workstation-Midi)
@@ -27,16 +29,22 @@ Use an independently powered Pico and USB host supply; do not join unrelated 5V 
 ## Milestones
 
 1. SIO identification and command-response test (MIDITEST.XEX).
-2. Atari DOS binary file upload (MIDIPLAY.XEX), with 128-byte blocks.
-3. Pico transport adapter, native USB MIDI host and SMF scheduler.
-4. Real-hardware test with Roland SC-55, including stop/panic, tempo and multitrack playback.
-5. Verify disk/FujiNet coexistence, PAL/NTSC, and larger files.
+2. SPI MicroSD and FAT32 mount; read-only ATR D1: boot.
+3. D1:–D4: mounting and disk selection.
+4. Integrate native RP2350 USB MIDI host and SMF scheduler.
+5. MIDIPLAY.XEX file selection and direct SD playback; retain block upload if useful.
+6. Simultaneous disk access and MIDI playback, stop/panic, PAL/NTSC and coexistence.
+7. Add controlled write support after validation; optional OLED and visualiser.
 
 ## Status
 
-Initial design; no working firmware or hardware validation yet. Prototype Atari sources, if present, are not a complete working system without matching Pico firmware.
+SIO diagnostic source and standalone read-only ATR geometry helper with unit-test source are present. SD driver, disk emulation and MIDI integration are not yet implemented. Neither Atari nor Pico firmware has been hardware validated.
 
 ## References
+
+- [A8 Pico SIO (GPL-3.0; reference only)](https://github.com/woj76/a8-pico-sio)
+- [SIO2SD hardware](https://sio2sd.org/hardware/index.html)
+- [ATR format](https://x868k.com/retro/a8/atr.html)
 
 - [Atari SIO protocol and pinout](https://www.atarimax.com/jindroush.atari.org/asio.html)
 - [De Re Atari SIO programming example](https://www.atariarchives.org/dere/displayfile.php?file=chapter8%2FCH8PRG6.SRC)
