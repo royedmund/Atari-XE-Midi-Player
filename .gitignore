@@ -1,0 +1,7 @@
+build/
+*.o
+*.xex
+*.XEX
+*.uf2
+*.elf
+*.map
