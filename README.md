@@ -46,6 +46,23 @@ SIO diagnostic source and standalone read-only ATR geometry helper with unit-tes
 
 ## References
 
+### Atari MIDI hardware and software
+
+- [MyTek SIO2MIDI / MIDI XEL II — AtariBits](https://ataribits.weebly.com/midi.html) — primary MIDI hardware inspiration, MIDIMATE compatibility, interface documentation and historical MIDI software. Our aim is a similar SIO MIDI bridge implemented using the Raspberry Pi Pico 2, combined with SD storage and an intelligent MIDI engine.
+- [The Brewing Academy — MIDI for your Atari 8-bit](https://thebrewingacademy.com/products/midi-for-your-atari-8-bit-400-800-xl-xe-xel-xld) — commercial examples of MyTek's SIO2MIDI, SIO2MIDI-S2 and MIDI XEL II hardware.
+- [MIDIMuse and MIDIMON by Ivo van Poorten](https://github.com/ivop/midimuse/tree/master) — predecessor to SIO2MIDI; hardware schematic, PCB files and Atari assembly diagnostic software.
+  - [MIDIMuse schematic](https://github.com/ivop/midimuse/blob/master/hardware/midimuse-schematic.pdf)
+  - [MIDIMON source and executable](https://github.com/ivop/midimuse/tree/master/software/midimon) — useful for testing legacy MIDI communications and the Atari CIO `M:` device handler.
+- [Atarimania — historical Atari MIDI interfaces](https://www.atarimania.com/machines/atari-400-800-xl-xe/faq/55) — reference for Hybrid Arts MIDIMATE, MIDIMax, MIDI Master and other interfaces, plus historical sequencers and editors including MIDITrack, MIDI Music System and MPE.
+- [MidiJoy by Frederik Holst](https://github.com/fredlcore/midijoy) — Atari and Commodore musical instrument interface using a Teensy and joystick ports. Relevant as a software reference for real-time performance, recording, playback and 6502 timing/UI techniques; unlike MidiJoy, our project uses SIO and external MIDI instruments rather than POKEY audio synthesis.
+  - [MidiJoy 2 Atari assembly](https://github.com/fredlcore/midijoy/blob/master/MidiJoy2.asm)
+  - [MidiJoy 2 microcontroller firmware](https://github.com/fredlcore/midijoy/blob/master/MidiJoy2.ino)
+  - [Vertical blank playback example](https://github.com/fredlcore/midijoy/blob/master/MidiJoy1/MJPVBI.asm)
+
+Legacy MIDIMATE compatibility and running the original MIDIMON diagnostic are proposed research and validation targets, not implemented features. Investigate motor-control switching, external POKEY serial clocking and safe coexistence with disk SIO before finalising the interface. These projects are acknowledged as references only; no third-party source or binaries are incorporated by this update. Review applicable permissions before any reuse.
+
+### SIO, storage and Pico hardware
+
 - [A8 Pico SIO by woj76 (GPL-3.0; reference only)](https://github.com/woj76/a8-pico-sio) — primary inspiration for a low-component-count Pico-based SIO peripheral. Its documentation covers Pico 2, UART-based SIO, FAT32 SD storage, ATR/XEX loading and a Schottky diode approach to shared-bus operation.
 - [A8 Pico SIO development discussion on AtariAge](https://forums.atariage.com/topic/368839-new-project-pico-based-sio-device/) — author and community discussion of SIO timing, hardware and implementation.
 
@@ -56,6 +73,5 @@ Our initial prototype will omit the display, buttons and cassette/turbo support.
 
 - [Atari SIO protocol and pinout](https://www.atarimax.com/jindroush.atari.org/asio.html)
 - [De Re Atari SIO programming example](https://www.atariarchives.org/dere/displayfile.php?file=chapter8%2FCH8PRG6.SRC)
-- [Historical Atari MIDI interfaces](https://www.atarimania.com/machines/atari-400-800-xl-xe/faq/55)
 - [FujiNet device ID documentation](https://fujinet.online/wiki/)
 - [Raspberry Pi Pico documentation](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
