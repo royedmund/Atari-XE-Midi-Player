@@ -16,6 +16,10 @@
 | Native USB | USB MIDI host | |
 | GND | common signal ground | 4 or 6 |
 
-SIO pin 10 (+5 V) remains disconnected. Start with an independently powered Pico and separately budgeted USB VBUS supply; avoid backfeeding USB or Atari power. Native USB host needs an appropriate adapter and 5 V VBUS supply. Use a 3.3 V SPI SD breakout, short wiring and appropriate decoupling. Do not attach unverified 5 V signals to Pico GPIO; confirm RP2350 board and interface specifications. No MAX3232. Keep GP3 disconnected until cassette work.
+SIO pin 10 (+5 V) remains disconnected. Start with an independently powered Pico and separately budgeted USB VBUS supply; avoid backfeeding USB or Atari power. Native USB host needs an appropriate adapter and 5 V VBUS supply. Use a 3.3 V SPI SD breakout, short wiring and appropriate decoupling. Do not attach unverified 5 V signals to Pico GPIO; confirm RP2350 board and interface specifications. No MAX3232. Keep GP3 disconnected during baseline SIO tests; reserve it for later legacy MIDI motor sensing or cassette work.
 
 Verify connector orientation, idle levels, open-drain polarity and response waveform with a scope. The external driver must release DATA IN during idle, reset and other devices' responses. Test SIO first, then SD, then USB MIDI. This is a pin allocation, not a validated schematic.
+
+## Advanced legacy MIDI expansion (research only)
+
+SIO pin 8 (motor control) and pin 7 (/COMMAND) are candidate mode-selection inputs. SIO pin 1 is the Atari external clock input; investigate a PIO-generated clock via an appropriate buffered, disable-capable output. Clock waveform, polarity, frequency, electrical interface, GPIO assignment and gating must be checked against MyTek documentation and real hardware before wiring. Keep the clock output disconnected during baseline testing. The legacy driver asserts MOTOR and /COMMAND; do not assume motor control alone distinguishes MIDI from cassette activity. See [advanced MIDI plan](advanced-midi.md).

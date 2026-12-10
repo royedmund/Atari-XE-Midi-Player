@@ -18,6 +18,12 @@ Related projects:
 - [TRS-80 Model III MIDI Workstation](https://github.com/royedmund/TRS-80-Model-III-Workstation-Midi)
 - [DEC AlphaStation OpenVMS MIDI player](https://github.com/royedmund/DEC-AlphaStation-255-VMS-7.3-Serial-Midi-Port)
 
+## Advanced Pico 2 MIDI compatibility (proposed)
+
+One firmware will provide native SIO storage and MIDI services plus an optional legacy MIDIMATE-compatible mode. Study MyTek's PIC controller behaviour, reproduce it independently using RP2350 UART/PIO and safe bus gating, and validate original MIDIMON and MIDICar software before adding a native MIDICar driver. The native driver and player extension should support Pico-side scheduling and direct SD playback without loading entire MIDI files into Atari RAM. Legacy applications retain their existing timing and interfaces; concurrent disk traffic in legacy mode is not assumed safe.
+
+See the [advanced MIDI compatibility and porting plan](docs/advanced-midi.md) for staged development, licensing and validation. These are design targets only; no new hardware, firmware or player functionality is implemented.
+
 ## Hardware (proposed, not yet tested)
 
 | Atari SIO pin | Signal (from Atari perspective) | Pico 2 |
@@ -59,6 +65,12 @@ SIO diagnostic source and standalone read-only ATR geometry helper with unit-tes
   - [MidiJoy 2 microcontroller firmware](https://github.com/fredlcore/midijoy/blob/master/MidiJoy2.ino)
   - [Vertical blank playback example](https://github.com/fredlcore/midijoy/blob/master/MidiJoy1/MJPVBI.asm)
 
+- [MIDICar Player by GSoftwareDevelopment](https://github.com/GSoftwareDevelopment/MIDICar-Player) — MIT licence stated in the upstream README; MAD Pascal/MADS player with interchangeable PBI/ECI and SIO drivers. Primary candidate for a native Pico 2 driver and direct-SD player extension.
+  - [MIDIMATE driver](https://github.com/GSoftwareDevelopment/MIDICar-Player/blob/main/drvs/MIDIMate.a65)
+  - [Driver architecture](https://github.com/GSoftwareDevelopment/MIDICar-Player/blob/main/doc/general%20driver%20concept.md)
+  - [MIDIBox driver](https://github.com/GSoftwareDevelopment/MIDICar-Player/blob/main/drvs/MIDIBox.a65)
+- [MIDIMON main assembly source](https://github.com/ivop/midimuse/blob/master/software/midimon/main.s) — explicitly public domain (2017, Ivo van Poorten); retain credit. Embedded handler and other assets need separate permission checks.
+
 Legacy MIDIMATE compatibility and running the original MIDIMON diagnostic are proposed research and validation targets, not implemented features. Investigate motor-control switching, external POKEY serial clocking and safe coexistence with disk SIO before finalising the interface. These projects are acknowledged as references only; no third-party source or binaries are incorporated by this update. Review applicable permissions before any reuse.
 
 ### SIO, storage and Pico hardware
@@ -75,3 +87,18 @@ Our initial prototype will omit the display, buttons and cassette/turbo support.
 - [De Re Atari SIO programming example](https://www.atariarchives.org/dere/displayfile.php?file=chapter8%2FCH8PRG6.SRC)
 - [FujiNet device ID documentation](https://fujinet.online/wiki/)
 - [Raspberry Pi Pico documentation](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
+
+### Atari development, emulation and related projects
+
+- [MADS (Mad-Assembler)](https://mads.atari8.info/) — 6502 assembler used by MIDIMON and MIDICar.
+- [Mad Pascal](https://github.com/tebe6502/Mad-Pascal) — compiler and libraries used by MIDICar.
+- [6502.org tutorials](https://6502.org/tutorials/) — 6502 programming techniques.
+- [WUDSN Atari XL/XE tutorials](https://www.wudsn.com/index.php/productions-atari800/tutorials) — native graphics and assembly development.
+- [sequeNES](https://github.com/jtfmumm/sequeNES) — 6502 step sequencer and editing ideas; GPL reference only.
+- [Atari800 emulator](https://github.com/atari800/atari800) — application and disk-image testing, not a substitute for electrical SIO validation.
+- [Altirra emulator and hardware documentation](https://www.virtualdub.org/altirra.html) — POKEY/ANTIC/PIA behaviour and debugging.
+- [FujiNet](https://github.com/FujiNetWIFI/fujinet-platformio) — SIO peripheral architecture and coexistence reference.
+- [Pico SDK](https://github.com/raspberrypi/pico-sdk) — RP2350 GPIO, UART, PIO, multicore and USB hardware APIs.
+- [TRS-80 Orchestra MIDI](https://github.com/royedmund/TRS-80-Model-III-Orchestra-Midi) — related native RP2350 MIDI engine; evaluate protocol and scheduler reuse, not Atari serial electrical assumptions.
+
+External projects are references only unless applicable permissions and integration are reviewed.

@@ -34,6 +34,10 @@ Atari 6502 application -> OS SIO -> Pico 2 -> native USB MIDI host -> LEKATO -> 
 
 A project has tempo, time signature, tracks, reusable phrases, and arrangement references (phrase ID, start tick, repeat count, transpose). Notes carry pitch, start tick, duration, velocity; allow chords by overlapping notes. Track metadata includes channel, GM program, volume, pan and mute/solo. Use integer ticks (initially propose 96 PPQN); preserve imported SMF timing through conversion or retain original division for playback. Store project/edit data separately from exported .MID to preserve reusable phrases. Standard MIDI File format 0 and 1 playback first; format 1 export for editable multitrack work. Never silently discard unsupported imported events. Use the existing bounded playback buffer (128 KiB provisional) and a paged editor rather than loading whole songs into Atari RAM. Save directly to FAT32 via validated project/file IDs once safe write support exists; initial read-only ATR milestone remains unchanged.
 
+## Legacy player and advanced driver integration (proposed)
+
+Use the [advanced MIDI compatibility and porting plan](advanced-midi.md) as a parallel research track. MIDICar's existing driver architecture provides a practical path to a native Pico driver; the eventual direct-SD playback extension requires changes above the byte-driver layer. Keep the independent tracker/piano-roll UI and Pico-authoritative timing. Historical applications are compatibility targets, not bundled dependencies.
+
 ## Delivery sequence
 
 1. Validate the existing SIO diagnostic, SD FAT32 and read-only ATR boot.
