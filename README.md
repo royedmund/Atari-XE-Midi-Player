@@ -28,6 +28,10 @@ U: SIO STATUS: 1   85 83 66 33 3 0 0 0
 
 No TinyUSB or SD card is required for this test. See the [V0.2 validation record](docs/usb-scale-test.md#hardware-validation--12-december-2026-aedt). The tested firmware source is preserved at [a886b39](https://github.com/royedmund/Atari-XE-Midi-Player/tree/a886b3922140ee703c8db17e671a5d0f90de2acc/firmware). The next proposed milestone is V0.3 general-purpose MIDI commands from Atari BASIC; no V0.3 code is included in this checkpoint.
 
+## Next test — bootable MicroSD D1: storage
+
+The optional disk firmware and DOS 2.0S boot-image preparation helper are in development; see [boot disk setup](docs/boot-disk.md). The existing V0.2 MIDI baseline remains available. The disk target is uncompiled and untested.
+
 ## Long-term goal: MIDI Music Workstation
 
 Inspired by the [original Atari Music Composer](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-music-composer-15784), the project will evolve from a MIDI file player into a keyboard-driven composition and sequencing workstation. All musical sound is produced by external General MIDI instruments; POKEY continues to handle SIO communications only. Phrase-based composition, notation, arrangement, GM instrument selection and Standard MIDI File export are planned. See the [workstation design proposal](docs/workstation.md). Existing hardware and player milestones remain the foundation.

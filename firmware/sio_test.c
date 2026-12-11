@@ -6,6 +6,9 @@
 #include <stdbool.h>
 #include "pico/stdlib.h"
 #include "hardware/uart.h"
+#ifdef ATARI_SD_DISK
+#include "sio_disk.h"
+#endif
 #ifdef ATARI_USB_SCALE
 #include <stdatomic.h>
 #include "pico/multicore.h"
@@ -103,7 +106,11 @@ int main(void)
 {
     uint8_t frame[5];
 #ifdef ATARI_USB_SCALE
+#ifdef ATARI_SD_DISK
+    static const uint8_t id[8] = {'M','I','D','I',0,3,3,0};
+#else
     static const uint8_t id[8] = {'M','I','D','I',0,2,1,0};
+#endif
 #else
     static const uint8_t id[8] = {'M','I','D','I',0,1,0,0};
 #endif
@@ -122,6 +129,9 @@ int main(void)
     gpio_pull_up(CMD_PIN);
 #ifdef ATARI_USB_SCALE
     multicore_launch_core1(usb_worker);
+#endif
+#ifdef ATARI_SD_DISK
+    sio_disk_mount();
 #endif
     /* Wait for an idle bus rather than starting mid-command. */
     while (!gpio_get(CMD_PIN)) tight_loop_contents();
@@ -156,8 +166,18 @@ int main(void)
             else invalid = true;
         }
         if (invalid || n != sizeof frame ||
-            frame[0] != MIDI_DEVICE || checksum(frame, 4) != frame[4])
+            checksum(frame, 4) != frame[4])
             continue;
+#ifdef ATARI_SD_DISK
+        if (frame[0] == 0x31) {
+            if (sio_disk_mounted()) {
+                sleep_us(1000);
+                if (gpio_get(CMD_PIN)) sio_disk_command(frame[1], (uint16_t)(frame[2] | ((uint16_t)frame[3]<<8)));
+            }
+            continue;
+        }
+#endif
+        if (frame[0] != MIDI_DEVICE) continue;
         sleep_us(1000);
         if (!gpio_get(CMD_PIN)) continue;
         const uint8_t *reply = id;

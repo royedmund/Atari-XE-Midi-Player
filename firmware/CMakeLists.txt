@@ -17,3 +17,17 @@ target_link_libraries(atari_sio_midi PRIVATE pico_stdlib pico_multicore hardware
 pico_enable_stdio_uart(atari_sio_midi 0)
 pico_enable_stdio_usb(atari_sio_midi 0)
 pico_add_extra_outputs(atari_sio_midi)
+
+# Optional SD target; no external dependency required for existing builds.
+set(PICO_FATFS_PATH "" CACHE PATH "Local checkout of elehobica/pico_fatfs")
+option(ATARI_DISK_WRITE "Allow writes to the disposable D1 ATR image" OFF)
+if(PICO_FATFS_PATH)
+  add_subdirectory("${PICO_FATFS_PATH}" "${CMAKE_CURRENT_BINARY_DIR}/pico_fatfs")
+  add_executable(atari_sio_disk sio_test.c sio_disk.c atr.c native_usb/usb_hcd.c native_usb/midi_desc.c native_usb/otg_midi.c)
+  target_include_directories(atari_sio_disk PRIVATE native_usb)
+  target_compile_definitions(atari_sio_disk PRIVATE ATARI_USB_SCALE=1 ATARI_SD_DISK=1 ATARI_DISK_WRITE=$<BOOL:${ATARI_DISK_WRITE}>)
+  target_link_libraries(atari_sio_disk PRIVATE pico_stdlib pico_multicore hardware_uart hardware_resets pico_fatfs)
+  pico_enable_stdio_uart(atari_sio_disk 0)
+  pico_enable_stdio_usb(atari_sio_disk 0)
+  pico_add_extra_outputs(atari_sio_disk)
+endif()
