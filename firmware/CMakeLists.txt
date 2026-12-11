@@ -8,3 +8,12 @@ target_link_libraries(atari_sio_test pico_stdlib hardware_uart)
 pico_enable_stdio_uart(atari_sio_test 0)
 pico_enable_stdio_usb(atari_sio_test 0)
 pico_add_extra_outputs(atari_sio_test)
+
+# Separate experimental target; the original SIO diagnostic is unchanged.
+add_executable(atari_sio_midi sio_test.c native_usb/usb_hcd.c native_usb/midi_desc.c native_usb/otg_midi.c)
+target_include_directories(atari_sio_midi PRIVATE native_usb)
+target_compile_definitions(atari_sio_midi PRIVATE ATARI_USB_SCALE=1)
+target_link_libraries(atari_sio_midi PRIVATE pico_stdlib pico_multicore hardware_uart hardware_resets)
+pico_enable_stdio_uart(atari_sio_midi 0)
+pico_enable_stdio_usb(atari_sio_midi 0)
+pico_add_extra_outputs(atari_sio_midi)
