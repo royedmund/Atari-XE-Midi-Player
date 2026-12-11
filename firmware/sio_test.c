@@ -36,6 +36,11 @@ int main(void)
 {
     uint8_t frame[5];
     static const uint8_t id[8] = {'M','I','D','I',0,1,0,0};
+    /* Steady LED confirms firmware has reached main(), even if SIO is idle. */
+    gpio_init(PICO_DEFAULT_LED_PIN);
+    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
+    gpio_put(PICO_DEFAULT_LED_PIN, true);
+
     uart_init(PORT, 19200);
     uart_set_format(PORT, 8, 1, UART_PARITY_NONE);
     uart_set_hw_flow(PORT, false, false);
