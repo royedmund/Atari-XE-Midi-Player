@@ -2,6 +2,20 @@
 
 An experimental combined SIO SD-card disk emulator and General MIDI file player for the Atari 65XE and 130XE (XL compatibility is a future test target), using the Atari Serial Input/Output (SIO) bus and a Raspberry Pi Pico 2.
 
+## Real hardware milestone — 12 December 2026 (AEDT)
+
+The repaired Atari XE successfully identified the Raspberry Pi Pico 2 over its original SIO bus at nominal 19200 baud, using UART0 and a 74HCT244N breadboard interface. After correcting a 3.3 V rail issue, the Atari BASIC diagnostic returned the expected eight-byte signature and SIO status 1.
+
+![Photograph of the successful Atari BASIC SIO test, cropped to the result](docs/images/atari-xe-pico2-sio-success.webp)
+
+```text
+SIO STATUS: 1
+77 73 68 73 0 1 0 0
+TEST COMPLETE
+```
+
+See the [commissioning log](docs/sio-commissioning.md), [BASIC test listing](atari/MIDITEST.BAS) and [next USB MIDI scale test](docs/usb-scale-test.md). V0.1 identification is verified on physical hardware; the V0.2 native USB MIDI target is experimental and playback has not yet been confirmed.
+
 ## Long-term goal: MIDI Music Workstation
 
 Inspired by the [original Atari Music Composer](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-music-composer-15784), the project will evolve from a MIDI file player into a keyboard-driven composition and sequencing workstation. All musical sound is produced by external General MIDI instruments; POKEY continues to handle SIO communications only. Phrase-based composition, notation, arrangement, GM instrument selection and Standard MIDI File export are planned. See the [workstation design proposal](docs/workstation.md). Existing hardware and player milestones remain the foundation.
@@ -10,7 +24,7 @@ Inspired by the [original Atari Music Composer](https://www.atarimania.com/games
 
 Atari SIO -> Pico 2 dispatcher -> virtual ATR disks on SPI MicroSD and native USB MIDI host -> LEKATO -> Roland SC-55 (GM1).
 
-Core 0 owns the SIO bus and FAT32 filesystem. Core 1 owns MIDI scheduling and native USB host. Load MIDI from SD into a bounded buffer before playback; avoid simultaneous filesystem calls from both cores. Preserve the original block-upload protocol as an optional fallback. One combined firmware is the target; storage and MIDI integration are not implemented yet.
+Core 0 owns the SIO bus and FAT32 filesystem. Core 1 owns MIDI scheduling and native USB host. Load MIDI from SD into a bounded buffer before playback; avoid simultaneous filesystem calls from both cores. Preserve the original block-upload protocol as an optional fallback. One combined firmware is the long-term target. A separate V0.2 experimental native USB MIDI scale target is now present; SD storage and SMF playback integration are not yet implemented.
 
 See [hardware plan](docs/hardware.md), [storage plan](docs/storage.md), [SIO protocol](docs/sio-protocol.md) and [build instructions](docs/build.md).
 
@@ -22,9 +36,9 @@ Related projects:
 
 One firmware will provide native SIO storage and MIDI services plus an optional legacy MIDIMATE-compatible mode. Study MyTek's PIC controller behaviour, reproduce it independently using RP2350 UART/PIO and safe bus gating, and validate original MIDIMON and MIDICar software before adding a native MIDICar driver. The native driver and player extension should support Pico-side scheduling and direct SD playback without loading entire MIDI files into Atari RAM. Legacy applications retain their existing timing and interfaces; concurrent disk traffic in legacy mode is not assumed safe.
 
-See the [advanced MIDI compatibility and porting plan](docs/advanced-midi.md) for staged development, licensing and validation. These are design targets only; no new hardware, firmware or player functionality is implemented.
+See the [advanced MIDI compatibility and porting plan](docs/advanced-midi.md) for staged development, licensing and validation. These advanced compatibility and porting features are design targets only; they are distinct from the tested native SIO identification and experimental USB scale target.
 
-## Hardware (proposed, not yet tested)
+## Hardware (initial SIO prototype tested)
 
 | Atari SIO pin | Signal (from Atari perspective) | Pico 2 |
 |---|---|---|
@@ -38,17 +52,17 @@ Use an independently powered Pico and USB host supply; do not join unrelated 5V 
 
 ## Milestones
 
-1. SIO identification and command-response test (MIDITEST.XEX).
-2. SPI MicroSD and FAT32 mount; read-only ATR D1: boot.
-3. D1:–D4: mounting and disk selection.
-4. Integrate native RP2350 USB MIDI host and SMF scheduler.
+1. SIO identification and command-response test — passed with Atari BASIC on real hardware; MIDITEST.XEX remains to be tested.
+2. Native RP2350 USB MIDI C-major scale — source integrated; build and hardware audio validation pending.
+3. SPI MicroSD and FAT32 mount; read-only ATR D1: boot, then D1:–D4: selection.
+4. Integrate the SMF scheduler and MIDI player.
 5. MIDIPLAY.XEX file selection and direct SD playback; retain block upload if useful.
 6. Simultaneous disk access and MIDI playback, stop/panic, PAL/NTSC and coexistence.
 7. Add controlled write support after validation; optional OLED and visualiser.
 
 ## Status
 
-SIO diagnostic source and standalone read-only ATR geometry helper with unit-test source are present. SD driver, disk emulation and MIDI integration are not yet implemented. Neither Atari nor Pico firmware has been hardware validated.
+V0.1 SIO identification passed on physical Atari XE and Pico 2 hardware using Atari BASIC. The separate V0.2 USB host/scale source and standalone read-only ATR geometry helper with unit-test source are present. V0.2 compilation and USB playback, the Atari XEX build, shared-bus qualification, SD driver, disk emulation and SMF integration remain unverified or unfinished.
 
 ## References
 
@@ -72,6 +86,10 @@ SIO diagnostic source and standalone read-only ATR geometry helper with unit-tes
 - [MIDIMON main assembly source](https://github.com/ivop/midimuse/blob/master/software/midimon/main.s) — explicitly public domain (2017, Ivo van Poorten); retain credit. Embedded handler and other assets need separate permission checks.
 
 Legacy MIDIMATE compatibility and running the original MIDIMON diagnostic are proposed research and validation targets, not implemented features. Investigate motor-control switching, external POKEY serial clocking and safe coexistence with disk SIO before finalising the interface. These projects are acknowledged as references only; no third-party source or binaries are incorporated by this update. Review applicable permissions before any reuse.
+
+- [MIDI-SIO](https://github.com/GSoftwareDevelopment/MIDI-SIO) — MIDIMate and MIDIBox driver reference.
+- [POKEY2MIDI](https://github.com/1ucasvb/pokey2midi) — candidate reference for converting POKEY music to MIDI.
+- [Super MidiJoy](https://github.com/gopalmetro/super_midijoy) — user-supplied reference; availability/content not yet verified.
 
 ### SIO, storage and Pico hardware
 

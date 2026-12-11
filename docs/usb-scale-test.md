@@ -3,7 +3,7 @@
 12 December 2026 AEDT: operator confirmed real Atari XE identification returned
 SIO status 1 and bytes 77 73 68 73 0 1 0 0 after correcting a 3.3 V rail issue.
 The 74HCT244N prototype and UART0 GP0/GP1/GP2 mapping worked for this transaction.
-This is not yet a long-duration or shared-bus electrical qualification.
+This is not yet a long-duration or shared-bus electrical qualification. See the [commissioning log and photograph](sio-commissioning.md).
 
 The separate atari_sio_midi target keeps the existing atari_sio_test target
 available. Core 0 handles SIO; core 1 owns native RP2350 USB host and plays

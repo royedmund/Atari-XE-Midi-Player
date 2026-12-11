@@ -1,4 +1,4 @@
-# Experimental SIO MIDI protocol v0.1
+# Experimental SIO MIDI protocol v0.1 / v0.2
 
 This is a private prototype, not MIDIMate compatible or a registered SIO device.
 Default experimental address $6D (109), unit 1; check for conflicts with attached devices before use. Change both ends together if required.
@@ -12,6 +12,16 @@ Implemented in the diagnostic only:
 | $49 ('I') identify | device to Atari | 8 | 0 |
 
 Response: ASCII MIDI, major version 0, minor version 1, capability byte 0 (diagnostic only), reserved byte 0. Sequence: command frame, ACK ($41), COMPLETE ($43), response bytes, checksum. No MIDI output or USB host is enabled in the diagnostic.
+
+Experimental V0.2 target only (`atari_sio_midi`):
+
+| Command | Direction | Bytes | AUX |
+|---|---|---|---|
+| $49 ('I') identify | device to Atari | 8 | 0 |
+| $55 ('U') USB state | device to Atari | 8 | 0 |
+| $43 ('C') C-major scale request | device to Atari | 8 | 0 |
+
+I returns MIDI 0.2, capability byte 1. U returns ASCII USB! and C returns ASCII SCAL, followed by state byte and three zero bytes. States: 0 waiting, 1 ready, 2 queued/playing, 3 completed, 4 USB error. C while busy coalesces; after completion it starts a new scale. A successful SIO reply is not proof of MIDI output. V0.2 is not yet hardware validated.
 
 Proposed player commands (not implemented):
 

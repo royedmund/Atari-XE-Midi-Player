@@ -1,4 +1,4 @@
-# Pico 2 combined peripheral hardware (proposed)
+# Pico 2 combined peripheral hardware (initial SIO prototype tested)
 
 | GPIO | Role | SIO pin if applicable |
 |---|---|---|
@@ -18,7 +18,7 @@
 
 SIO pin 10 (+5 V) remains disconnected. Start with an independently powered Pico and separately budgeted USB VBUS supply; avoid backfeeding USB or Atari power. Native USB host needs an appropriate adapter and 5 V VBUS supply. Use a 3.3 V SPI SD breakout, short wiring and appropriate decoupling. Do not attach unverified 5 V signals to Pico GPIO; confirm RP2350 board and interface specifications. No MAX3232. Keep GP3 disconnected during baseline SIO tests; reserve it for later legacy MIDI motor sensing or cassette work.
 
-Verify connector orientation, idle levels, open-drain polarity and response waveform with a scope. The external driver must release DATA IN during idle, reset and other devices' responses. Test SIO first, then SD, then USB MIDI. This is a pin allocation, not a validated schematic.
+Verify connector orientation, idle levels, open-drain polarity and response waveform with a scope. The external driver must release DATA IN during idle, reset and other devices' responses. SIO identification passed on 12 December 2026. USB MIDI is the next test, then SD. This is a pin allocation, not a fully qualified schematic. See the [commissioning log](sio-commissioning.md) for the 74HCT244N breadboard checkpoint.
 
 ## Advanced legacy MIDI expansion (research only)
 
