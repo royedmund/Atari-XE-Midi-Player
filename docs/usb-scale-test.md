@@ -28,7 +28,7 @@ Configuration: existing 74HCT244N breadboard, UART0 GP0/GP1 at 19200 baud 8N1, G
 
 Baseline source: [a886b39](https://github.com/royedmund/Atari-XE-Midi-Player/tree/a886b3922140ee703c8db17e671a5d0f90de2acc/firmware). Preserve both V0.1 and V0.2 build targets. No firmware changes are required for this documentation checkpoint.
 
-Next proposed work (V0.3): general-purpose Note On/Off, Program Change, channel selection, Control Change, Pitch Bend and panic, with bounded command processing and explicit error reporting. Not implemented in this milestone.
+Deferred general-purpose MIDI work (now V0.5, after V0.3 persistent storage and V0.4 multiple drives): general-purpose Note On/Off, Program Change, channel selection, Control Change, Pitch Bend and panic, with bounded command processing and explicit error reporting. Not implemented in this milestone.
 
 ## Build (PowerShell, from repository root)
  

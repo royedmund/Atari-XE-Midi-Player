@@ -4,6 +4,10 @@
 
 A separate `atari_sio_disk` build now implements fixed D1: using a canonical 720-sector, 128-byte `BOOT.ATR` on FAT32 MicroSD. Status, read and optional put/write-with-verify are implemented in source; writes are disabled by default, explicitly enabled only after the read-only boot test. The new target has not yet been compiled or hardware validated. See [boot disk setup](boot-disk.md). The previously validated V0.2 target remains available.
 
+## Revised priority
+
+Use the supplied DOS XE V1.00 single-density ATR first. Validate boot, directory access, SAVE/LOAD, LIST/ENTER and cold-reboot persistence before any new MIDI commands. D1:–D4: follows V0.3; general-purpose MIDI is now V0.5. DOS 2.0S image seeding is an optional fallback only. See [session checkpoint](session-checkpoint.md).
+
 ## Longer-term design
 
 - FAT32 MicroSD with /ATARI, /GAMES, /APPS, /MIDI and /CONFIG directories.

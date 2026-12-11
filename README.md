@@ -26,11 +26,11 @@ C: SIO STATUS: 1   83 67 65 76 2 0 0 0
 U: SIO STATUS: 1   85 83 66 33 3 0 0 0
 ```
 
-No TinyUSB or SD card is required for this test. See the [V0.2 validation record](docs/usb-scale-test.md#hardware-validation--12-december-2026-aedt). The tested firmware source is preserved at [a886b39](https://github.com/royedmund/Atari-XE-Midi-Player/tree/a886b3922140ee703c8db17e671a5d0f90de2acc/firmware). The next proposed milestone is V0.3 general-purpose MIDI commands from Atari BASIC; no V0.3 code is included in this checkpoint.
+No TinyUSB or SD card is required for this test. See the [V0.2 validation record](docs/usb-scale-test.md#hardware-validation--12-december-2026-aedt). The tested firmware source is preserved at [a886b39](https://github.com/royedmund/Atari-XE-Midi-Player/tree/a886b3922140ee703c8db17e671a5d0f90de2acc/firmware). The next milestone is V0.3 persistent disk storage; general-purpose MIDI commands are deferred until storage works.
 
 ## Next test — bootable MicroSD D1: storage
 
-The optional disk firmware and DOS 2.0S boot-image preparation helper are in development; see [boot disk setup](docs/boot-disk.md). The existing V0.2 MIDI baseline remains available. The disk target is uncompiled and untested.
+The immediate objective is to boot the operator-supplied Atari DOS XE V1.00 image on a FAT32 MicroSD card, save a BASIC program to D1:, cold reboot and reload it. The existing six-pin 3.3 V SPI breakout uses GP16–GP19. A separate optional V0.3 disk target is implemented in source but not yet compiled or tested. See [boot disk setup](docs/boot-disk.md) and the [session checkpoint](docs/session-checkpoint.md). The working V0.2 MIDI target remains available.
 
 ## Long-term goal: MIDI Music Workstation
 
@@ -40,7 +40,7 @@ Inspired by the [original Atari Music Composer](https://www.atarimania.com/games
 
 Atari SIO -> Pico 2 dispatcher -> virtual ATR disks on SPI MicroSD and native USB MIDI host -> LEKATO -> Roland SC-55 (GM1).
 
-Core 0 owns the SIO bus and FAT32 filesystem. Core 1 owns MIDI scheduling and native USB host. Load MIDI from SD into a bounded buffer before playback; avoid simultaneous filesystem calls from both cores. Preserve the original block-upload protocol as an optional fallback. One combined firmware is the long-term target. The separate V0.2 native USB MIDI scale target has passed its first real-hardware playback test; SD storage and SMF playback integration are not yet implemented.
+Core 0 owns the SIO bus and FAT32 filesystem. Core 1 owns MIDI scheduling and native USB host. Load MIDI from SD into a bounded buffer before playback; avoid simultaneous filesystem calls from both cores. Preserve the original block-upload protocol as an optional fallback. One combined firmware is the long-term target. The separate V0.2 native USB MIDI scale target has passed its first real-hardware playback test; V0.3 fixed single-density D1: storage is implemented in source but untested; SMF integration remains future work.
 
 See [hardware plan](docs/hardware.md), [storage plan](docs/storage.md), [SIO protocol](docs/sio-protocol.md) and [build instructions](docs/build.md).
 
@@ -68,13 +68,18 @@ Use an independently powered Pico and USB host supply; do not join unrelated 5V 
 
 ## Milestones
 
-1. SIO identification and command-response test — passed with Atari BASIC on real hardware; MIDITEST.XEX remains to be tested.
-2. Native RP2350 USB MIDI C-major scale — passed on real hardware, including audible playback and completion status. Next: general-purpose MIDI commands (V0.3, proposed).
-3. SPI MicroSD and FAT32 mount; read-only ATR D1: boot, then D1:–D4: selection.
-4. Integrate the SMF scheduler and MIDI player.
-5. MIDIPLAY.XEX file selection and direct SD playback; retain block upload if useful.
-6. Simultaneous disk access and MIDI playback, stop/panic, PAL/NTSC and coexistence.
-7. Add controlled write support after validation; optional OLED and visualiser.
+| Version | Objective | Status |
+|---|---|---|
+| V0.1 | SIO identification | Hardware pass |
+| V0.2 | Native USB MIDI C-major scale | Hardware and audible playback pass |
+| V0.3 | Boot DOS XE from ATR on MicroSD; load/save and cold reboot persistence | Source implemented; compile and hardware test pending |
+| V0.4 | Multiple mounted virtual drives D1:–D4: | Planned |
+| V0.5 | General-purpose MIDI commands from Atari BASIC | Planned |
+| V0.6 | MIDICar driver and MIDI file playback | Planned |
+| V0.7 | Bidirectional MIDI and recording | Planned |
+| V1.0 | MIDI composition workstation | Planned |
+
+Further goals include shared-bus qualification, legacy MIDI compatibility, higher-speed SIO and additional ATR geometries. The order may change as hardware tests dictate.
 
 ## Status
 

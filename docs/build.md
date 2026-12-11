@@ -16,3 +16,7 @@ cmake --build build --target atari_sio_test
 Copy build/atari_sio_test.uf2 to the Pico 2 in BOOTSEL mode. Transfer MIDITEST.XEX to an Atari DOS disk image and launch it. Initially test on an isolated SIO bus after verifying the hardware interface, then test with disk hardware. The diagnostic has no USB host and will not make sound. Expected result: SIO STATUS: $01, MIDI DEVICE V0.1, IDENTIFICATION PASSED. A timeout indicates the peripheral did not respond or the bus configuration is wrong. Scope /COMMAND, DATA OUT, and DATA IN to debug. Never wire push-pull UART TX directly to the shared DATA IN line.
 
 For testing without DOS or cc65, use the [Atari BASIC listing](../atari/MIDITEST.BAS). The separate V0.2 target was also compiled and successfully tested for audible USB MIDI scale playback. See [USB MIDI scale test](usb-scale-test.md) for the build and BASIC commands.
+
+## Next session
+
+The V0.3 MicroSD disk target is optional and not yet compiled. Follow [DOS XE boot disk setup](boot-disk.md) for read-only boot first, then controlled writable testing. Keep the V0.2 UF2 available for rollback.

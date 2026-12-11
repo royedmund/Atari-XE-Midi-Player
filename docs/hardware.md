@@ -18,7 +18,7 @@
 
 SIO pin 10 (+5 V) remains disconnected. Start with an independently powered Pico and separately budgeted USB VBUS supply; avoid backfeeding USB or Atari power. Native USB host needs an appropriate adapter and 5 V VBUS supply. Use a 3.3 V SPI SD breakout, short wiring and appropriate decoupling. Do not attach unverified 5 V signals to Pico GPIO; confirm RP2350 board and interface specifications. No MAX3232. Keep GP3 disconnected during baseline SIO tests; reserve it for later legacy MIDI motor sensing or cassette work.
 
-Verify connector orientation, idle levels, open-drain polarity and response waveform with a scope. The external driver must release DATA IN during idle, reset and other devices' responses. SIO identification and native USB MIDI scale playback passed on 12 December 2026 with the existing prototype. General-purpose MIDI commands and SD are future tests. This is a pin allocation, not a fully qualified schematic. See the [commissioning log](sio-commissioning.md) for the 74HCT244N breadboard checkpoint.
+Verify connector orientation, idle levels, open-drain polarity and response waveform with a scope. The external driver must release DATA IN during idle, reset and other devices' responses. SIO identification and native USB MIDI scale playback passed on 12 December 2026 with the existing prototype. MicroSD and writable D1: are now the immediate priority; general-purpose MIDI commands are deferred until persistent storage is validated. This is a pin allocation, not a fully qualified schematic. See the [commissioning log](sio-commissioning.md) for the 74HCT244N breadboard checkpoint.
 
 ## Advanced legacy MIDI expansion (research only)
 
