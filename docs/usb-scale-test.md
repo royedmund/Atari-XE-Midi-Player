@@ -1,4 +1,4 @@
-# First USB MIDI scale test (experimental)
+# First USB MIDI scale test (V0.2 — hardware pass)
  
 12 December 2026 AEDT: operator confirmed real Atari XE identification returned
 SIO status 1 and bytes 77 73 68 73 0 1 0 0 after correcting a 3.3 V rail issue.
@@ -10,7 +10,25 @@ available. Core 0 handles SIO; core 1 owns native RP2350 USB host and plays
 an ascending and descending C-major scale on MIDI channel 1, program 0.
 The imported code is from [AlphaStation firmware at 85d5e50](https://github.com/royedmund/DEC-AlphaStation-255-VMS-7.3-Serial-Midi-Port/tree/85d5e50520ec050e543280231a3ba88adc6a1b13/FIRMWARE/SRC).
 MIT notices are preserved in firmware/native_usb. No TinyUSB, SD or hub support.
-The integration is not yet compiled or hardware validated.
+The integration was compiled, flashed and successfully exercised on the physical Atari XE, Pico 2, LEKATO and Roland SC-55 on 12 December 2026 AEDT. This is a single commissioning milestone, not comprehensive qualification.
+
+## Hardware validation — 12 December 2026 AEDT
+
+Operator-supplied photographs show V0.2 identification, scale acceptance, the SC-55 Piano 1 / MIDI channel 1 activity, and the final USB completion query. The operator separately confirmed that the previous POKEs played the C-major scale.
+
+| Test | SIO status | Eight response bytes (decimal) | Result |
+|---|---|---|---|
+| I ($49), identify | 1 | 77 73 68 73 0 2 1 0 | MIDI 0.2, capability 1 |
+| C ($43), scale | 1 | 83 67 65 76 2 0 0 0 | SCAL, playing/queued |
+| U ($55), status after scale | 1 | 85 83 66 33 3 0 0 0 | USB!, completed |
+
+The successful state 3 indicates the scale routine returned success for all 32 USB MIDI event packets (All Sound Off, Program Change and 15 Note On/Off pairs). This count is derived from the firmware, not a separate bus capture. Audible playback was confirmed by the operator; individual pitch accuracy and timing were not independently measured.
+
+Configuration: existing 74HCT244N breadboard, UART0 GP0/GP1 at 19200 baud 8N1, GP2 COMMAND, Pico 2 native USB OTG host, LEKATO USB MIDI and SC-55. Core 0 handles SIO, core 1 owns USB playback. No additional circuit changes were reported for the V0.2 test.
+
+Baseline source: [a886b39](https://github.com/royedmund/Atari-XE-Midi-Player/tree/a886b3922140ee703c8db17e671a5d0f90de2acc/firmware). Preserve both V0.1 and V0.2 build targets. No firmware changes are required for this documentation checkpoint.
+
+Next proposed work (V0.3): general-purpose Note On/Off, Program Change, channel selection, Control Change, Pitch Bend and panic, with bounded command processing and explicit error reporting. Not implemented in this milestone.
 
 ## Build (PowerShell, from repository root)
  

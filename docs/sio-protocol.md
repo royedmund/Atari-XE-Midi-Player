@@ -21,7 +21,7 @@ Experimental V0.2 target only (`atari_sio_midi`):
 | $55 ('U') USB state | device to Atari | 8 | 0 |
 | $43 ('C') C-major scale request | device to Atari | 8 | 0 |
 
-I returns MIDI 0.2, capability byte 1. U returns ASCII USB! and C returns ASCII SCAL, followed by state byte and three zero bytes. States: 0 waiting, 1 ready, 2 queued/playing, 3 completed, 4 USB error. C while busy coalesces; after completion it starts a new scale. A successful SIO reply is not proof of MIDI output. V0.2 is not yet hardware validated.
+I returns MIDI 0.2, capability byte 1. U returns ASCII USB! and C returns ASCII SCAL, followed by state byte and three zero bytes. States: 0 waiting, 1 ready, 2 queued/playing, 3 completed, 4 USB error. C while busy coalesces; after completion it starts a new scale. A successful SIO reply is not proof of MIDI output. The I, C and U transactions and audible scale playback passed on real hardware on 12 December 2026 AEDT; see the [validation record](usb-scale-test.md). Other states, recovery and repeated/retry behaviour have not been comprehensively tested.
 
 Proposed player commands (not implemented):
 

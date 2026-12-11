@@ -39,6 +39,6 @@ Intended 74HCT244N circuit: pin 1 /OE driven by GP0 with 4.7 kΩ pull-up to 3.3 
 
 Use the [plain-text BASIC listing](../atari/MIDITEST.BAS) with built-in BASIC, page six free, and V0.1 diagnostic. The listing uses the earlier two-second timeout value; the photographed test used 32. The XEX variant has not yet been confirmed on the Atari.
 
-## Next step
+## Follow-up — V0.2 USB MIDI hardware pass
 
-[Experimental V0.2 USB MIDI C-major scale](usb-scale-test.md), with existing UART0 hardware preserved. Native USB audio output has not yet been demonstrated on this Atari. SD storage and legacy interface compatibility remain future work.
+Later in the same session, the [V0.2 C-major scale test](usb-scale-test.md#hardware-validation--12-december-2026-aedt) passed with the existing UART0 hardware. Atari BASIC reported MIDI 0.2, accepted SCAL state 2, and subsequently returned USB! state 3. The operator confirmed audible C-major playback on the Roland SC-55. SD storage, general-purpose MIDI commands and legacy compatibility remain future work.

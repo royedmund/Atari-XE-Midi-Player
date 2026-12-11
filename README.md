@@ -14,7 +14,19 @@ SIO STATUS: 1
 TEST COMPLETE
 ```
 
-See the [commissioning log](docs/sio-commissioning.md), [BASIC test listing](atari/MIDITEST.BAS) and [next USB MIDI scale test](docs/usb-scale-test.md). V0.1 identification is verified on physical hardware; the V0.2 native USB MIDI target is experimental and playback has not yet been confirmed.
+See the [commissioning log](docs/sio-commissioning.md), [BASIC test listing](atari/MIDITEST.BAS) and [next USB MIDI scale test](docs/usb-scale-test.md). V0.1 identification and V0.2 native USB MIDI scale playback are both verified on physical hardware.
+
+### First audible USB MIDI playback — V0.2 PASSED
+
+On 12 December 2026 AEDT, the Atari BASIC scale command triggered an audible C-major scale on the Roland SC-55 through the Pico 2 native RP2350 USB host and LEKATO USB MIDI interface. The operator confirmed playback; the SC-55 display showed Piano 1 on MIDI channel 1 with activity, and the subsequent USB state query returned completion.
+
+```text
+I: SIO STATUS: 1   77 73 68 73 0 2 1 0
+C: SIO STATUS: 1   83 67 65 76 2 0 0 0
+U: SIO STATUS: 1   85 83 66 33 3 0 0 0
+```
+
+No TinyUSB or SD card is required for this test. See the [V0.2 validation record](docs/usb-scale-test.md#hardware-validation--12-december-2026-aedt). The tested firmware source is preserved at [a886b39](https://github.com/royedmund/Atari-XE-Midi-Player/tree/a886b3922140ee703c8db17e671a5d0f90de2acc/firmware). The next proposed milestone is V0.3 general-purpose MIDI commands from Atari BASIC; no V0.3 code is included in this checkpoint.
 
 ## Long-term goal: MIDI Music Workstation
 
@@ -24,7 +36,7 @@ Inspired by the [original Atari Music Composer](https://www.atarimania.com/games
 
 Atari SIO -> Pico 2 dispatcher -> virtual ATR disks on SPI MicroSD and native USB MIDI host -> LEKATO -> Roland SC-55 (GM1).
 
-Core 0 owns the SIO bus and FAT32 filesystem. Core 1 owns MIDI scheduling and native USB host. Load MIDI from SD into a bounded buffer before playback; avoid simultaneous filesystem calls from both cores. Preserve the original block-upload protocol as an optional fallback. One combined firmware is the long-term target. A separate V0.2 experimental native USB MIDI scale target is now present; SD storage and SMF playback integration are not yet implemented.
+Core 0 owns the SIO bus and FAT32 filesystem. Core 1 owns MIDI scheduling and native USB host. Load MIDI from SD into a bounded buffer before playback; avoid simultaneous filesystem calls from both cores. Preserve the original block-upload protocol as an optional fallback. One combined firmware is the long-term target. The separate V0.2 native USB MIDI scale target has passed its first real-hardware playback test; SD storage and SMF playback integration are not yet implemented.
 
 See [hardware plan](docs/hardware.md), [storage plan](docs/storage.md), [SIO protocol](docs/sio-protocol.md) and [build instructions](docs/build.md).
 
@@ -36,7 +48,7 @@ Related projects:
 
 One firmware will provide native SIO storage and MIDI services plus an optional legacy MIDIMATE-compatible mode. Study MyTek's PIC controller behaviour, reproduce it independently using RP2350 UART/PIO and safe bus gating, and validate original MIDIMON and MIDICar software before adding a native MIDICar driver. The native driver and player extension should support Pico-side scheduling and direct SD playback without loading entire MIDI files into Atari RAM. Legacy applications retain their existing timing and interfaces; concurrent disk traffic in legacy mode is not assumed safe.
 
-See the [advanced MIDI compatibility and porting plan](docs/advanced-midi.md) for staged development, licensing and validation. These advanced compatibility and porting features are design targets only; they are distinct from the tested native SIO identification and experimental USB scale target.
+See the [advanced MIDI compatibility and porting plan](docs/advanced-midi.md) for staged development, licensing and validation. These advanced compatibility and porting features are design targets only; they are distinct from the tested native SIO identification and hardware-tested USB scale target.
 
 ## Hardware (initial SIO prototype tested)
 
@@ -53,7 +65,7 @@ Use an independently powered Pico and USB host supply; do not join unrelated 5V 
 ## Milestones
 
 1. SIO identification and command-response test — passed with Atari BASIC on real hardware; MIDITEST.XEX remains to be tested.
-2. Native RP2350 USB MIDI C-major scale — source integrated; build and hardware audio validation pending.
+2. Native RP2350 USB MIDI C-major scale — passed on real hardware, including audible playback and completion status. Next: general-purpose MIDI commands (V0.3, proposed).
 3. SPI MicroSD and FAT32 mount; read-only ATR D1: boot, then D1:–D4: selection.
 4. Integrate the SMF scheduler and MIDI player.
 5. MIDIPLAY.XEX file selection and direct SD playback; retain block upload if useful.
@@ -62,7 +74,7 @@ Use an independently powered Pico and USB host supply; do not join unrelated 5V 
 
 ## Status
 
-V0.1 SIO identification passed on physical Atari XE and Pico 2 hardware using Atari BASIC. The separate V0.2 USB host/scale source and standalone read-only ATR geometry helper with unit-test source are present. V0.2 compilation and USB playback, the Atari XEX build, shared-bus qualification, SD driver, disk emulation and SMF integration remain unverified or unfinished.
+V0.1 SIO identification and V0.2 native USB MIDI scale playback passed on physical Atari XE and Pico 2 hardware using Atari BASIC. The V0.2 build, USB enumeration, command acceptance, completion and audible scale were confirmed during commissioning. The Atari XEX build, long-duration/shared-bus qualification, general-purpose MIDI commands, SD driver, disk emulation and SMF integration remain unverified or unfinished. A standalone read-only ATR geometry helper with unit-test source is present.
 
 ## References
 
