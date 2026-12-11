@@ -1,5 +1,11 @@
 # Storage and MIDI architecture
 
+## Current experimental milestone
+
+A separate `atari_sio_disk` build now implements fixed D1: using a canonical 720-sector, 128-byte `BOOT.ATR` on FAT32 MicroSD. Status, read and optional put/write-with-verify are implemented in source; writes are disabled by default, explicitly enabled only after the read-only boot test. The new target has not yet been compiled or hardware validated. See [boot disk setup](boot-disk.md). The previously validated V0.2 target remains available.
+
+## Longer-term design
+
 - FAT32 MicroSD with /ATARI, /GAMES, /APPS, /MIDI and /CONFIG directories.
 - Boot an existing DOS ATR mounted as D1:. Use separate ATRs for D2:–D4:; never claim an unmounted drive or an address used by another physical peripheral.
 - Initial ATR support: canonical 128- and 256-byte sector layouts (first three sectors 128 bytes). Reject malformed/truncated/padded layouts not explicitly supported. Read-only initially; report write protection and never alter files. Disk status/read and write rejection must follow SIO timing.
@@ -10,7 +16,7 @@
 
 ## Standalone code
 
-firmware/atr.c calculates geometry and byte offsets only; it does not open SD files or implement disk SIO. Run native C unit tests (see tests/atr_test.c). All disk write support remains deferred.
+firmware/atr.c calculates geometry and byte offsets only; firmware/sio_disk.c now uses it for the experimental D1 target. Run native C unit tests (see tests/atr_test.c). General geometry and multi-drive write support remain deferred.
 
 ## References
 
