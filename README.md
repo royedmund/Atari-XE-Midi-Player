@@ -65,6 +65,14 @@ An optional firmware player and Atari BASIC control menu are now in source. Copy
 
 A new BASIC directory menu reads a bounded FAT32 MIDI folder snapshot directly from the Pico and selects songs by number. No SONGn.MID renaming is required; the existing numbered player stays compatible. Inspired by Pajero/Madteam's SIO2SD Configurator; no upstream code or binaries imported. See [directory build and commissioning](docs/midi-directory.md). Hardware testing remains pending.
 
+## V0.3.7 — Native Atari tracker hardware milestone
+
+The operator's real XEGS photograph shows SONG4.MID in PLAYING state, USB state 2, live sampled MIDI note history and velocity bars. Preserve the working native player and firmware before adding legacy compatibility. See [native tracker](docs/native-tracker.md).
+
+## PicoSIO MIDI compatibility — first implementation checkpoint
+
+A standalone MIDI serial/USB event codec and host tests now provide the foundation for native MIDICar and legacy MIDIMATE support. Sanitized regression and deterministic stress tests passed. The codec is not yet connected to firmware dispatch, and neither legacy hardware emulation nor a native MIDICar driver has been validated. See [compatibility checkpoint](docs/picosio-midi-compatibility.md) for source findings, proposed transport and electrical safeguards.
+
 ## Long-term goal: MIDI Music Workstation
 
 Inspired by the [original Atari Music Composer](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-music-composer-15784), the project will evolve from a MIDI file player into a keyboard-driven composition and sequencing workstation. All musical sound is produced by external General MIDI instruments; POKEY continues to handle SIO communications only. Phrase-based composition, notation, arrangement, GM instrument selection and Standard MIDI File export are planned. See the [workstation design proposal](docs/workstation.md). Existing hardware and player milestones remain the foundation.
