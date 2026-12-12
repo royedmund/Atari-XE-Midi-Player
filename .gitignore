@@ -5,3 +5,6 @@ build/
 *.uf2
 *.elf
 *.map
+build-*/
+*.upd
+*.UPD
