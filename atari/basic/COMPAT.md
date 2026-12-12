@@ -49,3 +49,7 @@ Next: inspect Terpin's public-domain assembly API and tokenized BASIC recorder f
 ## Resource catalogue
 
 [Collected tools, applications, files and resource catalogue](../../docs/resources.md) — central index of disk filenames, directory inventories, development tools and compatibility tasks.
+
+## MIDITrack III Track Stripper and Builder
+
+[Charles Faris — decoded BASIC and preliminary disk format findings](reference/mt3strip/README.md). Read-only MT3 extraction/conversion candidate; original application uses ordinary raw disk SIO, not MIDI output. No port or converter implemented.

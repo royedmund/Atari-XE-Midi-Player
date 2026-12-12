@@ -12,7 +12,7 @@ Maintained index of gathered tools, applications, source, disk images and resear
 
 ## Supplied disk inventory — verified locally
 
-Eleven mounted ATR files represent eight unique images. The following SHA-256 values, lengths and DOS-style directory names were checked against those files in this session. Duplicate names refer to byte-identical content. Keep original files privately; this repository does not host the ATRs, historical applications or demo music. DOS directory inspection is not a boot test or proof of every file chain.
+Twelve mounted ATR files represent eight unique images (including four duplicate copies). The following SHA-256 values, lengths and DOS-style directory names were checked against those files in this session. Duplicate names refer to byte-identical content. Keep original files privately; this repository does not host the ATRs, historical applications or demo music. DOS directory inspection is not a boot test or proof of every file chain.
 
 | Original filename and aliases | Bytes | SHA-256 |
 |---|---:|---|
@@ -22,7 +22,7 @@ Eleven mounted ATR files represent eight unique images. The following SHA-256 va
 | Midi Music System -basic.atr; Midi Music System -basic(1).atr | 92176 | `6ed82a6f0f4bf5450c37a1ca5af43ee1e5c2fb7b636887aa714076c3057a95ff` |
 | Midi Pattern Editor 2.3.atr | 133136 | `d2b389ee58a65fc2b709425597a0958b852ba891e8da53cf68a78fddc400a91d` |
 | Midi Sequencer.atr; Midi Sequencer(1).atr | 133136 | `1afede9eb7514bc160e15081a874f19033232926c3988c95502cb4e0429e54ce` |
-| Midi Track III Track Stripper -basic.atr | 92176 | `a47ad72b1edb7c2454d5cbcdeeb8c1aef4c7b35b16713740f3b3162b1187fd2e` |
+| Midi Track III Track Stripper -basic.atr; Midi Track III Track Stripper -basic(1).atr | 92176 | `a47ad72b1edb7c2454d5cbcdeeb8c1aef4c7b35b16713740f3b3162b1187fd2e` |
 | Midi Track III.atr | 92176 | `1231307266c8faa088f03a2decf286b763e661647393cd85d2620e09258d4796` |
 
 ### Directory inventory
@@ -90,3 +90,5 @@ External links retained from earlier research; not freshly availability- or lice
 ## Maintenance
 
 Add discoveries with link or private filename, original author, licence status, what we learned and port/format-test status. Keep historic binaries, manuals, arrangements and disk images private unless permission is established; never infer that a porting candidate is already compatible. No firmware or application change in this catalogue update.
+
+- [MIDITrack III Track Stripper — decoded BASIC and raw disk format research](../atari/basic/reference/mt3strip/README.md). Duplicate ATR checksum confirmed; cross-checked against earlier MT3 image. [Atari BASIC token table](https://slackware.uk/~urchlay/repos/bw-atari8-tools/tree/bas.h?h=0.2.1&id=d4942ad6efac89f7228264d8c124c0ae9c47245f) and [atariconv](https://github.com/mistalro/atariconv) are additional BASIC research resources.
