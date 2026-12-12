@@ -43,6 +43,10 @@ On 12 December 2026 AEDT, the operator compiled and flashed the combined disk/MI
 
 All four images reside at the FAT32 root. Start with 720 x 128-byte geometry; larger images are a later milestone. Only D1: is currently implemented. Altirra x64 on Windows 11 Pro is the development and ATR preparation environment; use ready-to-run disk images and short physical-hardware tests rather than lengthy manual BASIC entry. See [storage plan](docs/storage.md).
 
+## Atari-initiated firmware updates — V0.3.2 planned
+
+Inspired by [Pico9918](https://github.com/visrealm/pico9918), the Atari will launch PICOUPD.XEX from DOS while the Pico 2 reads a project-specific update from UPDATE/ATARISIO.UF2 on the FAT32 MicroSD. The proposed RP2350 A/B partition design preserves the previous working firmware and avoids repeatedly disconnecting the LEKATO OTG cable. One-time BOOTSEL provisioning and recovery remain necessary. A read-only Atari client source is present; SD preflight, flashing and rollback are not implemented or tested. See [firmware update design](docs/firmware-update.md).
+
 ## Long-term goal: MIDI Music Workstation
 
 Inspired by the [original Atari Music Composer](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-music-composer-15784), the project will evolve from a MIDI file player into a keyboard-driven composition and sequencing workstation. All musical sound is produced by external General MIDI instruments; POKEY continues to handle SIO communications only. Phrase-based composition, notation, arrangement, GM instrument selection and Standard MIDI File export are planned. See the [workstation design proposal](docs/workstation.md). Existing hardware and player milestones remain the foundation.
@@ -85,6 +89,7 @@ Use an independently powered Pico and USB host supply; do not join unrelated 5V 
 | V0.2 | Native USB MIDI C-major scale | Hardware and audible playback pass |
 | V0.3 | Boot DOS XE from ATR on MicroSD | Hardware boot pass |
 | V0.3.1 | Directory access, writable ATR, SAVE/LOAD and cold reboot persistence | Next |
+| V0.3.2 | Atari-initiated SD firmware update utility | Read-only Atari client source; flash support planned |
 | V0.4 | Four mounted virtual drives D1:–D4: | Planned |
 | V0.4.1 | Larger ATR geometries | Proposed |
 | V0.5 | General-purpose MIDI commands from Atari BASIC | Planned |
