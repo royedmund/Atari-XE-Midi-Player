@@ -160,6 +160,8 @@ V0.1 identification, V0.2 audible USB MIDI scale, V0.3 DOS XE boot and V0.3.2 to
 
 ## References
 
+[Collected tools, applications, files and resource catalogue](docs/resources.md) — consolidated index of gathered disks, checksums, development tools, external projects and porting tasks.
+
 ### Atari MIDI hardware and software
 
 - [MyTek SIO2MIDI / MIDI XEL II — AtariBits](https://ataribits.weebly.com/midi.html) — primary MIDI hardware inspiration, MIDIMATE compatibility, interface documentation and historical MIDI software. Our aim is a similar SIO MIDI bridge implemented using the Raspberry Pi Pico 2, combined with SD storage and an intelligent MIDI engine.

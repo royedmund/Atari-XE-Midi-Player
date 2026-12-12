@@ -30,3 +30,7 @@ See [disk inventory and compatibility matrix](COMPAT.md) for source findings, de
 ## MIDI Sequencer V1.15 — deferred port
 
 [Research and preservation notes](reference/midiseq/README.md) | [PORT #2](https://github.com/royedmund/Atari-XE-Midi-Player/issues/2) | [SEQ2MID research #3](https://github.com/royedmund/Atari-XE-Midi-Player/issues/3). Native raw MIDI transport is a prerequisite; original executable and music are not redistributed.
+
+## Resource catalogue
+
+[Collected tools, applications, files and resource catalogue](../../docs/resources.md) — central index of disk filenames, directory inventories, development tools and compatibility tasks.

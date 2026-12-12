@@ -46,3 +46,7 @@ Static listing order and length checks only; not executed in emulator or on hard
 ## Terpin native port — planned
 
 [Historical public-domain source and porting notes](reference/terpin/README.md) | [PORT issue #1](https://github.com/royedmund/Atari-XE-Midi-Player/issues/1). Original driver is not compatible with native Pico SIO; do not execute it on the shared bus.
+
+## Resource catalogue
+
+[Collected tools, applications, files and resource catalogue](../../docs/resources.md) — central index of disk filenames, directory inventories, development tools and compatibility tasks.
