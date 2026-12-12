@@ -41,3 +41,7 @@ Next: inspect Terpin's public-domain assembly API and tokenized BASIC recorder f
 ## Terpin native port — planned
 
 [Historical public-domain source and porting notes](reference/terpin/README.md) | [PORT issue #1](https://github.com/royedmund/Atari-XE-Midi-Player/issues/1). Original driver is not compatible with native Pico SIO; do not execute it on the shared bus.
+
+## MIDI Sequencer V1.15 — deferred port
+
+[Research and preservation notes](reference/midiseq/README.md) | [PORT #2](https://github.com/royedmund/Atari-XE-Midi-Player/issues/2) | [SEQ2MID research #3](https://github.com/royedmund/Atari-XE-Midi-Player/issues/3). Native raw MIDI transport is a prerequisite; original executable and music are not redistributed.
