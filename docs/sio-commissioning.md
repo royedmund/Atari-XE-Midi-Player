@@ -41,4 +41,8 @@ Use the [plain-text BASIC listing](../atari/MIDITEST.BAS) with built-in BASIC, p
 
 ## Follow-up — V0.2 USB MIDI hardware pass
 
-Later in the same session, the [V0.2 C-major scale test](usb-scale-test.md#hardware-validation--12-december-2026-aedt) passed with the existing UART0 hardware. Atari BASIC reported MIDI 0.2, accepted SCAL state 2, and subsequently returned USB! state 3. The operator confirmed audible C-major playback on the Roland SC-55. SD storage, general-purpose MIDI commands and legacy compatibility remain future work.
+Later in the same session, the [V0.2 C-major scale test](usb-scale-test.md#hardware-validation--12-december-2026-aedt) passed with the existing UART0 hardware. Atari BASIC reported MIDI 0.2, accepted SCAL state 2, and subsequently returned USB! state 3. The operator confirmed audible C-major playback on the Roland SC-55. General-purpose MIDI commands and legacy compatibility remain future work.
+
+## Follow-up — V0.3 DOS XE boot
+
+On the same date, the operator compiled and flashed the combined disk/MIDI firmware and subsequently showed DOS XE version 01.00 main menu on the physical XEGS. This confirms the D1: read/boot path. See [boot disk commissioning](boot-disk.md). Writes and MIDI regression are pending.
