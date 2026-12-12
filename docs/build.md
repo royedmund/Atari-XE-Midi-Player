@@ -19,4 +19,4 @@ For testing without DOS or cc65, use the [Atari BASIC listing](../atari/MIDITEST
 
 ## Next session
 
-The V0.3 MicroSD disk target is optional and not yet compiled. Follow [DOS XE boot disk setup](boot-disk.md) for read-only boot first, then controlled writable testing. Keep the V0.2 UF2 available for rollback.
+The V0.3 MicroSD disk target compiled and booted DOS XE on physical XEGS hardware. Use the separate build-disk directory and the [DOS XE boot disk setup](boot-disk.md) for controlled writable testing. The final local diagnostic diff has not been captured. Keep the V0.2 UF2 available for rollback.
