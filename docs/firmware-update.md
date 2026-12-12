@@ -1,81 +1,57 @@
-# Atari-initiated MicroSD firmware updates (V0.3.2 proposal)
+# Atari-initiated MicroSD firmware updates — V0.3.3 hardware pass
 
-Goal: leave the LEKATO USB MIDI OTG cable and Atari SIO wiring connected during routine updates. Power down to exchange the MicroSD, copy the project's update package from Windows, boot normally and run PICOUPD.XEX from Atari DOS. No network, TinyUSB, additional hardware, or manual BASIC entry. A one-time BOOTSEL installation of the update-capable firmware/partition layout is required; retain BOOTSEL as emergency recovery. Current V0.3 firmware does not support flashing from SD.
+## Acknowledgement
 
-## Inspiration and references
+Special thanks to **[Troy Schrapel (visrealm)](https://github.com/visrealm)** and his [PICO9918 project](https://github.com/visrealm/pico9918). Troy's PICO9918 Configurator demonstrated firmware updates initiated by a vintage host computer, directly inspiring our Atari-based updater. Thank you, Troy, for sharing this excellent work with the retrocomputing community. Our implementation uses Atari SIO and FAT32 MicroSD instead of the PICO9918 VDP interface; no upstream source was copied.
 
-Troy Schrapel's Pico9918 configurator demonstrates host-initiated firmware updates through its native interface, UF2 validation, confirmation and progress. Its configurator supports RP2040/RP2350 images and stages cartridge-banked UF2 blocks in VRAM; the Pico's flash handler programs the blocks. Our Atari instead sends control requests via SIO while the Pico reads the file directly from FAT32.
+- [PICO9918 Configurator](https://github.com/visrealm/pico9918#configurator)
+- [PICO9918 firmware menu](https://github.com/visrealm/pico9918/blob/main/configtool/src/menu-firmware.bas)
+- [PICO9918 flash handler](https://github.com/visrealm/pico9918/blob/main/src/flash.c)
+- [Raspberry Pi RP2350 OTA example](https://github.com/raspberrypi/pico-examples/tree/master/pico_w/wifi/ota_update)
+- [Picotool 2.3.0 documentation](https://github.com/raspberrypi/picotool/blob/2.3.0/README.md)
 
-- https://github.com/visrealm/pico9918
-- https://github.com/visrealm/pico9918/blob/main/configtool/src/menu-firmware.bas
-- https://github.com/visrealm/pico9918/blob/main/src/flash.c
-- https://github.com/visrealm/pico9918/blob/main/LICENSE_FIRMWARE.md (MIT, retain notice if code is reused)
-- https://github.com/raspberrypi/pico-examples/tree/master/pico_w/wifi/ota_update (RP2350 A/B update and try-before-you-buy; adapt transport to SD rather than Wi-Fi)
-- https://www.raspberrypi.com/documentation/pico-sdk/runtime.html (bootrom APIs)
-- https://www.raspberrypi.com/documentation/pico-sdk/high_level.html (flash-safe execution)
-- https://github.com/raspberrypi/picotool
-- https://github.com/raspberrypi/pico-sdk/blob/master/src/common/boot_uf2_headers/include/boot/uf2.h
+## Hardware commissioning — 12 December 2026 AEDT
 
-Independent implementation; no upstream code copied. Pico9918's direct flash replacement is inspiration, not a safe drop-in for our two-core XIP firmware.
+Real Atari XEGS, DOS XE V1.00, Pico 2 RP2350 A2 with 4 MiB flash, SDK 2.3.0, GCC 15.2.1, Picotool 2.3.0. Altirra x64 4.40 was used to copy PICOUPD.XEX into a working BOOT.ATR; save virtual read/write changes before closing the emulator. Emulator identification failure was expected. Physical V0.3 identification returned 000.003.000 and no updater capability.
+
+Initial V0.3.2 trial image failed to boot (LED off; Atari DOS command entered Self Test). Picotool confirmed both partitions, verified the ROM hash and read back slot A byte-for-byte. Rebuilding the initial V0.3.2 image with TBYB disabled and explicitly loading partition 0 restored the LED and DOS XE boot. No hardware change was required.
+
+The Atari utility subsequently identified V0.3.2, discovered V0.3.3, programmed and verified the inactive image, and requested reboot. After confirmation, it identified V0.3.3 and rejected the already-installed package with error 003. Operator confirmed cold boot succeeded. OTG remained connected during the Atari-controlled update. Combined USB MIDI regression, second consecutive update, and controlled rollback remain untested.
 
 ## SD layout
 
-```text
-BOOT.ATR             D1: DOS XE/system tools, read-only by default
-DEV.ATR              D2: development/diagnostics (V0.4)
-MUSIC.ATR            D3: MIDI library (V0.4)
-WORK.ATR             D4: writable work storage (V0.4)
-UPDATE/
-    ATARISIO.UF2      project-specific partition-compatible update
-    ATARISIO.MAN      proposed manifest: product, target, version, length, SHA-256
-```
+    BOOT.ATR             D1: DOS XE, containing PICOUPD.XEX
+    UPDATE/
+        ATARISIO.UPD     project-generated update package
 
-Keep PICOUPD.XEX inside BOOT.ATR initially, then DEV.ATR (optionally keep a recovery copy on D1:). The raw UF2 is outside the Atari disk image, so it does not consume Atari RAM or ATR space. An arbitrary existing UF2 or image for a different project is not an approved update. No auto-update merely because a file is present.
+D1 writes are disabled by default. Keep a backup of the ATR. D2–D4 are planned. UPD is outside the ATR and is read directly by the Pico; it is not an arbitrary UF2.
 
-## Target workflow
+## Build and provision
 
-1. Back up working images, power off Pico/Atari, copy update files to SD on Windows and safely eject. Reinsert with power off.
-2. Boot DOS XE, launch PICOUPD.XEX from the Machine Language Access Menu. Program identifies device and requests preflight.
-3. Display installed/candidate version, compatibility, integrity, and error status. Require deliberate user confirmation (e.g. Y). Cancel must not write anything.
-4. Pico flushes pending ATR writes, stops new disk writes and MIDI playback, quiesces USB/core 1 safely. The Atari utility is already resident in RAM, with no further DOS overlays required.
-5. Pico writes only inactive firmware partition and verifies readback. SIO replies must be bounded; do not keep a single SIO transaction open for the entire update. Schedule small steps between status polls, or use an explicitly documented maintenance phase with LED status and reconnect logic.
-6. Reboot into trial image. Verify critical initialization, including SIO/SD and local health checks, before accepting trial. Confirm the new version from Atari. Do not reapply the same candidate automatically. Preserve the prior working image for recovery.
+Commands are single-line PowerShell from the repo root. The CMake TBYB option below captures the successful local correction; the new option itself has not yet been rebuilt on the bench. Keep the working V0.3 UF2 and full flash backup. Do not repeat provisioning on an already working V0.3.3 device.
 
-## Flash architecture
+    $picotool = "$env:USERPROFILE\.pico-sdk\picotool\2.3.0\picotool\picotool.exe"
+    cmake -S firmware -B build-updater -G Ninja -DPICO_BOARD=pico2 -DPICO_FATFS_PATH="D:/Downloads/pico_fatfs" -DATARI_BUILD_UPDATER=ON -DATARI_UPDATE_FLASH=ON -DATARI_UPDATE_TBYB=OFF -DATARI_DISK_WRITE=OFF -DATARI_FW_MAJOR=0 -DATARI_FW_MINOR=3 -DATARI_FW_PATCH=2
+    cmake --build build-updater --target atari_sio_updater
+    & $picotool info -a .\build-updater\atari_sio_updater.uf2
+    & $picotool partition create --verbose .\firmware\atari_partitions.json .\build-updater\atari_partitions.uf2
+    & $picotool uf2 combine .\build-updater\atari_partitions.uf2 .\build-updater\atari_sio_updater.uf2 .\build-updater\ATARI-V032-INSTALL.uf2 --partition 0
 
-Prefer RP2350 bootrom-supported A/B application partitions rather than erase/program the running XIP image. Raspberry Pi's OTA example documents the mechanism and try-before-you-buy, but this project needs its own partition/linker setup and compatible update artifacts. Confirm actual board capacity, flash partition offsets/permissions, linker limits, image version selection, boot flags and rollback before hardware testing. No OTP changes or secure-boot provisioning planned. Trial acceptance must fit the ROM watchdog; design a bounded local self-test and test rollback. A/B reduces risk; it is not a guarantee. Keep BOOTSEL recovery available.
+Verify addresses and hashes before programming. In BOOTSEL, save full flash using picotool save -a -v; then picotool load -v -x with the combined installer. Combined initial installation with TBYB disabled is the intended procedure, not yet tested as a single operation; the partition table was installed during the first attempt and the successful correction was an explicit picotool load -v -p 0 of the non-trial V0.3.2 UF2. Do not use the standalone UF2 to overwrite the partition table. Check the LED and DOS boot before updating.
 
-Use SDK bootrom partition-aware flash APIs and flash-safe execution with multicore coordination, including correct SRAM residency and IRQ handling. Never execute XIP code or read XIP data while flash is inaccessible; ensure core 1 and USB cannot access flash then. SD reads and flash operations are distinct phases. Protect active partition, partition table, boot metadata and all unrelated flash. Use controlled power-loss tests on expendable hardware before enabling writes.
+    cmake -S firmware -B build-update-033 -G Ninja -DPICO_BOARD=pico2 -DPICO_FATFS_PATH="D:/Downloads/pico_fatfs" -DATARI_BUILD_UPDATER=ON -DATARI_UPDATE_FLASH=ON -DATARI_UPDATE_TBYB=ON -DATARI_DISK_WRITE=OFF -DATARI_FW_MAJOR=0 -DATARI_FW_MINOR=3 -DATARI_FW_PATCH=3
+    cmake --build build-update-033 --target atari_sio_updater
+    & $picotool info -a .\build-update-033\atari_sio_updater.bin
+    python .\tools\package_update.py .\build-update-033\atari_sio_updater.bin .\build-update-033\UPDATE\ATARISIO.UPD
 
-Preflight must check every UF2 block (magic, flags, family, payload, count/sequence, addresses, overlap, destination bounds, image metadata and hash). RP2350 Arm-S family 0xe48bff59; handle picotool's optional RP2350-E10 absolute block explicitly and never treat its address as a normal application write. Reject unsupported layouts; use only partition-compatible artifacts generated by our build. Manifest SHA-256 detects accidental corruption, not authenticity; project identity and format checks plus trusted release distribution are required, with signature verification a possible later enhancement. Verify the exact image to be programmed and readback; avoid time-of-check/time-of-use mismatch. Fail closed on missing file, invalid image, SD error, power instability or unquiesced core. Maintain a recovery route independent of Atari disk access.
+Tested candidate package: 114688-byte padded payload, 48-byte header, 114736 bytes total; payload SHA256 0b442b73c9691988ba515d9c049e696f6718e8b979227a9b10007fc2f46b5eb8. Hash may differ on rebuild. Power off before exchanging MicroSD. Run D1:PICOUPD.XEX from DOS XE Machine Language Access Menu > Run a Binary File. Confirm flash and reboot separately with Y then RETURN. Do not interrupt power during programming. Re-run to confirm installed version; cold boot again.
 
-## SIO control protocol (proposed, not implemented)
+## Implementation and limits
 
-Existing device $6D unit 1, nominal 19200 baud, OS SIOV. Existing I command (8 bytes) remains compatible. Reserve capability bit $04 for update preflight. Initial read-only prototype can query I on current firmware and must not send new commands unless the capability is set. Proposed commands are reserved pending implementation and collision review:
+Partition table at flash base; slot A 0x10010000–0x1010FFFF, slot B 0x10110000–0x1020FFFF, each 1 MiB. RP2350-E10 absolute UF2 workaround is handled by Picotool, not the SD updater. ROM version encodes minor*256 + patch (0.770, 0.771). UPD header contains ATUP2350 magic, three version bytes, format 1, little-endian payload size, SHA-256; image padded to 4096 bytes and limited to 256 KiB. SHA-256 detects corruption, not authenticity. Use only trusted project builds. Flash code selects the inactive partition using boot ROM APIs, pauses core 1, programs first sector last, reads back each sector and requests flash-update reboot. Trial acceptance follows local SD mount and core initialisation; broader health checks and deliberate failed-trial recovery remain to be tested. Explicit buy can invalidate the previous image; do not promise permanent rollback after acceptance. Retain BOOTSEL recovery. No OTP changes planned.
 
-| Command | Purpose |
-|---|---|
-| $46 F | Firmware preflight request / status snapshot (device to Atari, 16 bytes, AUX=0) |
-| $47 G | Confirm/start a previously validated update (session token and confirmation; frame TBD) |
-| $48 H | Status/progress query (frame TBD) |
-| $4A J | Cancel before irreversible action or request reboot when staged (frame TBD) |
+## SIO control protocol
 
-Proposed F reply: bytes 0–3 ASCII FWUP; 4 protocol version (1); 5 state (0 no candidate, 1 validating, 2 candidate valid, 3 rejected, 4 busy); 6 error; 7 flags reserved; 8–10 installed major/minor/patch; 11–13 candidate major/minor/patch; 14–15 reserved. F must be read-only/idempotent and may initiate bounded validation; no erase/program. Destructive commands remain unimplemented until reviewed, with separate session and confirmation checks, retries and reboot recovery.
+Device $6D, unit 1, 19200 baud. I returns 8 bytes (MIDI, major, minor, capabilities, patch); update capability $04. F ($46, AUX 0) initiates preflight; G ($47, AUX $A55A) confirms programming; H ($48, AUX 0) polls/advances; J ($4A, AUX $A55A) requests reboot after staging. Replies 16 bytes: FWUP, protocol 1, state, error, percent, installed version (3), candidate version (3), flash enabled, reserved. States 0 none, 1 checking, 2 valid, 3 rejected, 4 writing, 5 staged, 6 failed. Errors: 1 file, 2 format, 3 version (not newer), 4 hash, 5 partition, 6 core, 7 flash, 8 verify, 9 disabled, 10 boot. No automatic update on file presence.
 
-## Staged delivery
-
-- V0.3.1: verify directory and writable ATR persistence first, preserve baseline.
-- V0.3.2a: build Atari utility, verify existing identification, implement read-only F preflight and validate real SDK UF2 files with negative fixtures (wrong family/product, malformed block, truncated image, duplicate/overlapping address, bad hash, missing SD).
-- V0.3.2b: prove partition selection, safe flash operations, readback and trial boot/recovery on bench; test power loss and rejected candidates before exposing G.
-- V0.3.2c: deliver tested disk utility on prepared ATR; test two consecutive updates with OTG cable attached, DOS boot and MIDI regression, rollback and BOOTSEL rescue.
-- V0.4: agreed four-drive structure, with updater available from DEV.ATR.
-
-## Initial Atari utility source
-
-[atari/picoupd.c](../atari/picoupd.c) is a read-only client prototype. It uses the existing SIO I command, reports the installed version and refuses to send F to firmware without the update capability. It has no programming command. Build from repo root:
-
-```powershell
-cl65 -t atari -O -o PICOUPD.XEX atari/picoupd.c atari/sio.s
-```
-
-Import the XEX into a disposable DOS XE ATR in Altirra and test against the real Pico. The source is uncompiled in this session; no tested XEX, ready-made ATR, partition layout or flash-capable firmware is supplied yet. Keep the locally proven V0.3 UF2/source unchanged until the local diagnostic diff is captured.
+The checked-in atari/picoupd.c remains the earlier read-only prototype; the hardware-tested PICOUPD.XEX was built separately using a Python 6502 generator and is not yet archived here. Do not rebuild the C prototype expecting the tested UI. Next: archive exact client source and evidence, MIDI regression, V0.3.4 second update, UI refinements, V0.3.5 writable ATR, V0.4 four drives.
