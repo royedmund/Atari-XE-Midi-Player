@@ -10,12 +10,18 @@
 - Atari-controlled V0.3.2 → V0.3.3 update passed: preflight, flash programming, readback, reboot, new version identification, duplicate rejection and cold boot. OTG cable remained connected.
 - Special thanks to Troy Schrapel (visrealm) and [PICO9918](https://github.com/visrealm/pico9918), direct inspiration for the update workflow.
 
-## Resume here
+## V0.3.4 — writable ATR hardware milestone (12 December 2026 AEDT)
 
-1. Keep V0.3.3 running. Verify USB MIDI C-major and USB status on combined firmware. Use short diagnostics or prepared ATR rather than manual listings.
-2. Archive exact tested PICOUPD.XEX generator/source and hardware evidence. C source in repo is earlier read-only client.
-3. V0.3.4: build trial candidate with ATARI_UPDATE_TBYB=ON, improve updater UI and verify second consecutive SD update to opposite slot. Test controlled rollback/recovery separately. Do not assume previous accepted image remains bootable.
-4. V0.3.5: test writable disposable ATR, SAVE/LOAD, cold boot persistence.
-5. V0.4: D1 BOOT.ATR, D2 DEV.ATR, D3 MUSIC.ATR, D4 WORK.ATR; then larger geometries and MIDI player.
+V0.3.3 combined MIDI regression passed on the physical XEGS: SIO identification 77 73 68 73 0 3 7 3, initial USB_WAIT, audible C-major playback after reconnecting the LEKATO USB device, and final USB_DONE response 85 83 66 33 3 0 0 0 (SIO status 1). DOS XE directory access and BASIC ENTER from the repaired ATASCII listing passed. Under read-only V0.3.3, SAVE returned error 144.
 
-See [firmware update procedure](firmware-update.md). Working Windows build directories and flash backups stay local; do not overwrite them.
+V0.3.4 was compiled with ATARI_DISK_WRITE=ON, ATARI_UPDATE_FLASH=ON and ATARI_UPDATE_TBYB=ON. The operator used the SD update workflow and then demonstrated ENTER "D1:MIDITEST.LST", SAVE "D1:MIDITEST.BAS", LIST, NEW and LOAD "D1:MIDITEST.BAS" without errors. Initial writable ATR operation is hardware-confirmed. The second firmware update is operator-reported and consistent with the change in write behaviour; explicit version identification and physical slot verification remain pending. Cold-boot saved-file persistence, LIST to disk, V0.3.4 MIDI regression and failed-trial recovery remain to be tested.
+
+## Resume here after break
+
+1. Preserve the working writable BOOT.ATR and V0.3.4 build/package. Power off both units before exchanging the card.
+2. Cold boot both units, return to BASIC, LOAD "D1:MIDITEST.BAS" and RUN. Expected SIO status 1 and 77 73 68 73 0 3 7 4. This verifies the installed version and saved-file persistence.
+3. Test LIST to disk and ENTER under writable firmware; repeat USB MIDI C-major and USB_DONE checks.
+4. Archive exact tested PICOUPD.XEX generator and hardware evidence; checked-in C source is still the earlier read-only client. Improve updater UI and test controlled rollback separately.
+5. V0.4: D1 BOOT.ATR, D2 DEV.ATR, D3 MUSIC.ATR, D4 WORK.ATR. Keep D1 protected by default after moving development to D2. Larger ATR geometries and general MIDI commands follow.
+
+See [firmware update procedure](firmware-update.md) and [boot disk commissioning](boot-disk.md). Keep local builds, ATRs and full flash backups; do not overwrite them. No hardware changes or routine BOOTSEL provisioning required for the next tests.
