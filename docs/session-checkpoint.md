@@ -16,6 +16,7 @@
 2. Select File Access Menu in DOS XE and verify directory reads.
 3. Prepare a disposable DOS XE ATR containing short test programs using Altirra. Build V0.3.1 with writes enabled only against a backup copy, then verify SAVE/LOAD, LIST/ENTER and cold-reboot persistence.
 4. Confirm existing C-major scale and USB status work with the combined disk firmware, using a prepared ATR rather than manual listings.
-5. Implement D1:–D4: (V0.4), then larger geometry, general-purpose MIDI and direct SD MIDI playback.
+5. Develop the [Atari SD firmware updater](firmware-update.md) (V0.3.2), starting with read-only preflight; preserve the working firmware and implement/test safe A/B updates before enabling erase/program.
+6. Implement D1:–D4: (V0.4), then larger geometry, general-purpose MIDI and direct SD MIDI playback.
 
 Boot is confirmed; directory access, persistence and combined MIDI regression remain untested. This checkpoint changes documentation only; the final local diagnostic code and photograph are not yet committed.
