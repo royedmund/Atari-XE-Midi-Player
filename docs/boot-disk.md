@@ -1,6 +1,6 @@
 # D1 boot disk — experimental storage milestone
 
-V0.1 and V0.2 remain the verified baseline. The new optional atari_sio_disk target combines their MIDI functionality with a single 720 x 128 byte ATR disk on SPI MicroSD. It identifies as MIDI 0.3, capability 3. General-purpose MIDI commands are not part of this storage preview. The target compiled and booted DOS XE on physical XEGS hardware on 12 December 2026 AEDT. Writes, directory access and combined MIDI regression remain unverified.
+V0.1 and V0.2 remain the verified baseline. The new optional atari_sio_disk target combines their MIDI functionality with a single 720 x 128 byte ATR disk on SPI MicroSD. It identifies as MIDI 0.3, capability 3. General-purpose MIDI commands are not part of this storage preview. The target compiled and booted DOS XE on physical XEGS hardware on 12 December 2026 AEDT. Directory access and combined MIDI regression subsequently passed; V0.3.4 initial writes passed on the combined updater target.
 
 ## Hardware
 
@@ -54,6 +54,18 @@ References: https://github.com/elehobica/pico_fatfs (BSD-2-Clause, external chec
 ## Hardware commissioning — 12 December 2026 AEDT
 
 - The initial DOS command entered Self Test. A temporary local LED diagnostic reported a mount failure.
-- The operator subsequently supplied a photograph of the physical XEGS displaying DOS XE DISK OPERATING SYSTEM, COPYRIGHT 1988 ATARI CORP., VERSION 01.00, MAIN MENU. Boot success is confirmed; the exact fix and final local diff have not been supplied.
-- Next: use File Access Menu to inspect the directory, then test a disposable writable ATR prepared with Altirra. No long BASIC listing entry is required.
+- The operator subsequently supplied a photograph of the physical XEGS displaying DOS XE DISK OPERATING SYSTEM, COPYRIGHT 1988 ATARI CORP., VERSION 01.00, MAIN MENU. Boot success is confirmed; the exact mount-failure cause is unknown; local LED diagnostic flashes on mount failure.
+- Directory inspection and initial writable BASIC SAVE/LOAD subsequently passed. No long BASIC listing entry is required.
 - Temporary local LED changes are not part of this documentation commit; preserve the locally tested UF2 and inspect the local diff before replacing it.
+
+## V0.3.4 — writable ATR hardware milestone (12 December 2026 AEDT)
+
+V0.3.3 combined MIDI regression passed on the physical XEGS: SIO identification 77 73 68 73 0 3 7 3, initial USB_WAIT, audible C-major playback after reconnecting the LEKATO USB device, and final USB_DONE response 85 83 66 33 3 0 0 0 (SIO status 1). DOS XE directory access and BASIC ENTER from the repaired ATASCII listing passed. Under read-only V0.3.3, SAVE returned error 144.
+
+V0.3.4 was compiled with ATARI_DISK_WRITE=ON, ATARI_UPDATE_FLASH=ON and ATARI_UPDATE_TBYB=ON. The operator used the SD update workflow and then demonstrated ENTER "D1:MIDITEST.LST", SAVE "D1:MIDITEST.BAS", LIST, NEW and LOAD "D1:MIDITEST.BAS" without errors. Initial writable ATR operation is hardware-confirmed. The second firmware update is operator-reported and consistent with the change in write behaviour; explicit version identification and physical slot verification remain pending. Cold-boot saved-file persistence, LIST to disk, V0.3.4 MIDI regression and failed-trial recovery remain to be tested.
+
+### BASIC listing transfer lesson
+
+A PC text listing must use ATASCII EOL $9B for Atari BASIC ENTER. Windows CR/LF imports caused LOAD error 21 and ENTER followed by an empty LIST. The working ATR was repaired outside the emulator and the corrected MIDITEST.LST loaded and ran on the physical XEGS. Preserve binary transfers of ATASCII listings; do not redistribute the copyrighted DOS XE boot image.
+
+The V0.3.4 SAVE created a native tokenised MIDITEST.BAS on the disk. Next cold boot, LOAD it and RUN to confirm version and persistence. Use the combined updater build from [firmware-update.md](firmware-update.md), not a new manual BOOTSEL flash.
