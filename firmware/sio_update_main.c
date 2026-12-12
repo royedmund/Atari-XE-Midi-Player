@@ -175,7 +175,8 @@ int main(void)
             continue;
 #ifdef ATARI_SD_DISK
         if (frame[0] == 0x31) {
-            if (fw_busy()) { sleep_us(1000); if(gpio_get(CMD_PIN)) send_byte(0x4e); continue; }
+            /* Allow read/status during maintenance so a failed host session can reload PICOUPD; forbid writes. */
+            if (fw_busy() && (frame[1]==0x50 || frame[1]==0x57)) { sleep_us(1000); if(gpio_get(CMD_PIN)) send_byte(0x4e); continue; }
             if (sio_disk_mounted()) {
                 sleep_us(1000);
                 if (gpio_get(CMD_PIN)) sio_disk_command(frame[1], (uint16_t)(frame[2] | ((uint16_t)frame[3]<<8)));
