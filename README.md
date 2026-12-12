@@ -57,6 +57,10 @@ V0.3.3 combined MIDI regression passed on the physical XEGS: SIO identification 
 
 V0.3.4 was compiled with ATARI_DISK_WRITE=ON, ATARI_UPDATE_FLASH=ON and ATARI_UPDATE_TBYB=ON. The operator used the SD update workflow and then demonstrated ENTER "D1:MIDITEST.LST", SAVE "D1:MIDITEST.BAS", LIST, NEW and LOAD "D1:MIDITEST.BAS" without errors. Initial writable ATR operation is hardware-confirmed. The second firmware update is operator-reported and consistent with the change in write behaviour; explicit version identification and physical slot verification remain pending. Cold-boot saved-file persistence, LIST to disk, V0.3.4 MIDI regression and failed-trial recovery remain to be tested.
 
+## V0.3.5 — direct MicroSD MIDI player (experimental)
+
+An optional firmware player and Atari BASIC control menu are now in source. Copy ordinary SMF files directly into the FAT32 MIDI folder as SONG1.MID through SONG9.MID; no MIDI ATR image is needed. The Pico loads and schedules the music and the Atari controls playback over SIO. See [build and commissioning instructions](docs/sd-midi-player.md). The new player is not yet compiled or tested on hardware. Establish this basic player first, then investigate MIDIMON and MIDICar compatibility.
+
 ## Long-term goal: MIDI Music Workstation
 
 Inspired by the [original Atari Music Composer](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-music-composer-15784), the project will evolve from a MIDI file player into a keyboard-driven composition and sequencing workstation. All musical sound is produced by external General MIDI instruments; POKEY continues to handle SIO communications only. Phrase-based composition, notation, arrangement, GM instrument selection and Standard MIDI File export are planned. See the [workstation design proposal](docs/workstation.md). Existing hardware and player milestones remain the foundation.
@@ -102,7 +106,7 @@ Use an independently powered Pico and USB host supply; do not join unrelated 5V 
 | V0.3.2 | Non-trial A/B baseline and Atari updater | Hardware boot pass |
 | V0.3.3 | SD firmware update, cold boot and MIDI regression | Hardware pass |
 | V0.3.4 | Second SD update and writable D1 ATR | SAVE/LOAD pass; version and cold-boot persistence pending |
-| V0.3.5 | Updater UI and remaining storage tests | Planned |
+| V0.3.5 | Basic direct-SD MIDI player, remaining storage tests | Experimental source |
 | V0.4 | Four mounted virtual drives D1:–D4: | Planned |
 | V0.4.1 | Larger ATR geometries | Proposed |
 | V0.5 | General-purpose MIDI commands from Atari BASIC | Planned |
