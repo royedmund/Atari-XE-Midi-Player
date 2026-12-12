@@ -23,7 +23,9 @@ Experimental V0.2 target only (`atari_sio_midi`):
 
 I returns MIDI 0.2, capability byte 1. U returns ASCII USB! and C returns ASCII SCAL, followed by state byte and three zero bytes. States: 0 waiting, 1 ready, 2 queued/playing, 3 completed, 4 USB error. C while busy coalesces; after completion it starts a new scale. A successful SIO reply is not proof of MIDI output. The I, C and U transactions and audible scale playback passed on real hardware on 12 December 2026 AEDT; see the [validation record](usb-scale-test.md). Other states, recovery and repeated/retry behaviour have not been comprehensively tested.
 
-V0.3 storage preview (`atari_sio_disk`, untested): MIDI identity is 0.3/capability 3, and the existing C and U commands are retained. D1: at address $31 is independent of the MIDI address $6D. Disk commands S ($53), R ($52), P ($50), W ($57) support the fixed 720-sector, 128-byte image. Writes are opt-in at build time. PERCOM, format, multiple drives and high-speed SIO are not yet supported; DOS XE compatibility remains to be verified.
+V0.3 storage preview (`atari_sio_disk`, DOS XE boot verified; writes untested): MIDI identity is 0.3/capability 3, and the existing C and U commands are retained. D1: at address $31 is independent of the MIDI address $6D. Disk commands S ($53), R ($52), P ($50), W ($57) support the fixed 720-sector, 128-byte image. Writes are opt-in at build time. PERCOM, format, multiple drives and high-speed SIO are not yet supported; DOS XE boot is verified on XEGS; file writes and persistence remain untested.
+
+Proposed firmware updater commands F/G/H/J and capability bit $04 are reserved, not implemented; see [firmware update design](firmware-update.md). Keep firmware update and disk command dispatch separate.
 
 Proposed player commands (not implemented):
 
