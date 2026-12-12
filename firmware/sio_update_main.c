@@ -125,7 +125,7 @@ int main(void)
 #ifdef ATARI_USB_SCALE
 #ifdef ATARI_SD_DISK
 #ifdef ATARI_SD_PLAYER
-    static const uint8_t id[8] = {'M','I','D','I',ATARI_FW_MAJOR,ATARI_FW_MINOR,15,ATARI_FW_PATCH};
+    static const uint8_t id[8] = {'M','I','D','I',ATARI_FW_MAJOR,ATARI_FW_MINOR,31,ATARI_FW_PATCH};
 #else
     static const uint8_t id[8] = {'M','I','D','I',ATARI_FW_MAJOR,ATARI_FW_MINOR,7,ATARI_FW_PATCH};
 #endif
@@ -213,14 +213,28 @@ int main(void)
             fw_tick(); continue;
         }
 #ifdef ATARI_SD_PLAYER
-        if(frame[1]==0x4c || frame[1]==0x50 || frame[1]==0x51 || frame[1]==0x58) {
+        if(frame[1]==0x44) { /* D: refresh or read directory snapshot */
+            unsigned aux=frame[2]|((unsigned)frame[3]<<8);
+            uint8_t reply[40];
+            if(aux>64||fw_busy()) { send_byte(0x4e); continue; }
+            send_byte(0x41);
+            if(!aux) mp_directory_refresh();
+            mp_directory_reply(aux,reply);
+            sleep_us(1000); send_byte(0x43); sleep_us(1000);
+            send_bytes(reply,sizeof reply);send_byte(checksum(reply,sizeof reply));
+            continue;
+        }
+        if(frame[1]==0x4c || frame[1]==0x4e || frame[1]==0x50 || frame[1]==0x51 || frame[1]==0x58) {
             unsigned aux=frame[2]|((unsigned)frame[3]<<8);
             uint8_t reply[8];
             if ((frame[1]==0x4c && (aux<1||aux>9)) ||
-                (frame[1]!=0x4c && aux) ||
+                (frame[1]==0x4e && (aux<1||aux>64)) ||
+                (frame[1]!=0x4c && frame[1]!=0x4e && aux) ||
                 (fw_busy() && frame[1]!=0x51)) { send_byte(0x4e); continue; }
             if(frame[1]==0x4c) {
                 if(usb_status()!=USB_PLAYING) mp_select(aux);
+            } else if(frame[1]==0x4e) {
+                if(usb_status()==USB_PLAYING||!mp_select_entry(aux)) {send_byte(0x4e);continue;}
             } else if(frame[1]==0x50) {
                 unsigned expected=usb_status();
                 if((expected==USB_READY||expected==USB_DONE)&&mp_start()) {
@@ -231,7 +245,7 @@ int main(void)
             mp_reply(reply); reply[7]=(uint8_t)usb_status();
             send_byte(0x41); sleep_us(1000); send_byte(0x43); sleep_us(1000);
             send_bytes(reply,sizeof reply); send_byte(checksum(reply,sizeof reply));
-            if(frame[1]==0x4c) mp_load();
+            if(frame[1]==0x4c||frame[1]==0x4e) mp_load();
             continue;
         }
 #endif
