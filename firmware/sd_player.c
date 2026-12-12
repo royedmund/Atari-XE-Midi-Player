@@ -1,6 +1,10 @@
 /* Core 0 owns FatFs and loads the immutable song buffer; core 1 owns USB. */
 #include "sd_player.h"
 #include "smf_player.h"
+#ifdef ATARI_TRACKER
+#include "tracker_telemetry.h"
+static tracker_telemetry telemetry;
+#endif
 #include "pico/stdlib.h"
 #include "otg_midi.h"
 #include "usb_hcd.h"
@@ -108,6 +112,9 @@ void mp_load(void){
 }
 bool mp_start(void){
     if(mp_state()!=MP_LOADED)return false;
+#ifdef ATARI_TRACKER
+    tracker_reset(&telemetry);
+#endif
     atomic_store(&stop,false);set(MP_PLAYING);return true;
 }
 void mp_stop(void){if(mp_state()==MP_PLAYING)atomic_store(&stop,true);}
@@ -124,7 +131,11 @@ static bool wait_us(uint64_t us,void *v){
 }
 static bool send(uint8_t s,uint8_t a,uint8_t b,void *ctx){
     (void)ctx;
-    return otg_send(s>>4,s,a,b,false);
+    bool ok=otg_send(s>>4,s,a,b,false);
+#ifdef ATARI_TRACKER
+    if(ok)tracker_note(&telemetry,s,a,b);
+#endif
+    return ok;
 }
 static bool panic_all(void){
     bool ok=true;
@@ -148,3 +159,10 @@ bool mp_play(void){
 void mp_reply(uint8_t r[8]){
     memcpy(r,"PLAY",4);r[4]=(uint8_t)mp_state();r[5]=(uint8_t)atomic_load(&err);r[6]=(uint8_t)slot;r[7]=0;
 }
+
+#ifdef ATARI_TRACKER
+void mp_tracker_reply(uint8_t r[56]){
+    memcpy(r,"TRK!",4);r[4]=(uint8_t)mp_state();r[5]=(uint8_t)atomic_load(&err);
+    r[6]=(uint8_t)slot;r[7]=0;tracker_snapshot(&telemetry,r+8);
+}
+#endif
