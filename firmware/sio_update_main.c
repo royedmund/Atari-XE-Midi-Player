@@ -9,6 +9,9 @@
 #ifdef ATARI_SD_DISK
 #include "sio_disk.h"
 #include "fw_update.h"
+#ifdef ATARI_SD_PLAYER
+#include "sd_player.h"
+#endif
 #endif
 #ifdef ATARI_USB_SCALE
 #include <stdatomic.h>
@@ -81,6 +84,9 @@ static void usb_worker(void) {
     for (;;) {
         fw_core1_checkpoint();
         usb_set(USB_WAIT);
+#ifdef ATARI_SD_PLAYER
+        mp_abort();
+#endif
         hcd_init();
         while (hcd_port_speed()!=HCD_SPEED_FULL) { fw_core1_checkpoint(); sleep_ms(20); }
         sleep_ms(150);
@@ -93,7 +99,14 @@ static void usb_worker(void) {
             while (hcd_port_speed()==HCD_SPEED_FULL) {
                 fw_core1_checkpoint();
                 if (usb_status()==USB_PLAYING) {
-                    if (!play_scale()) { usb_set(USB_ERROR); break; }
+                    bool ok;
+#ifdef ATARI_SD_PLAYER
+                    if (mp_state()==MP_PLAYING) ok=mp_play();
+                    else ok=play_scale();
+#else
+                    ok=play_scale();
+#endif
+                    if (!ok) { usb_set(USB_ERROR); break; }
                     usb_set(USB_DONE);
                 }
                 sleep_ms(2);
@@ -111,7 +124,11 @@ int main(void)
     uint8_t frame[5];
 #ifdef ATARI_USB_SCALE
 #ifdef ATARI_SD_DISK
+#ifdef ATARI_SD_PLAYER
+    static const uint8_t id[8] = {'M','I','D','I',ATARI_FW_MAJOR,ATARI_FW_MINOR,15,ATARI_FW_PATCH};
+#else
     static const uint8_t id[8] = {'M','I','D','I',ATARI_FW_MAJOR,ATARI_FW_MINOR,7,ATARI_FW_PATCH};
+#endif
 #else
     static const uint8_t id[8] = {'M','I','D','I',0,2,1,0};
 #endif
@@ -195,6 +212,29 @@ int main(void)
             send_bytes(fw,sizeof fw); send_byte(checksum(fw,sizeof fw));
             fw_tick(); continue;
         }
+#ifdef ATARI_SD_PLAYER
+        if(frame[1]==0x4c || frame[1]==0x50 || frame[1]==0x51 || frame[1]==0x58) {
+            unsigned aux=frame[2]|((unsigned)frame[3]<<8);
+            uint8_t reply[8];
+            if ((frame[1]==0x4c && (aux<1||aux>9)) ||
+                (frame[1]!=0x4c && aux) ||
+                (fw_busy() && frame[1]!=0x51)) { send_byte(0x4e); continue; }
+            if(frame[1]==0x4c) {
+                if(usb_status()!=USB_PLAYING) mp_select(aux);
+            } else if(frame[1]==0x50) {
+                unsigned expected=usb_status();
+                if((expected==USB_READY||expected==USB_DONE)&&mp_start()) {
+                    if(!atomic_compare_exchange_strong_explicit(&usb_state,&expected,USB_PLAYING,
+                          memory_order_acq_rel,memory_order_acquire)) mp_abort();
+                }
+            } else if(frame[1]==0x58) mp_stop();
+            mp_reply(reply); reply[7]=(uint8_t)usb_status();
+            send_byte(0x41); sleep_us(1000); send_byte(0x43); sleep_us(1000);
+            send_bytes(reply,sizeof reply); send_byte(checksum(reply,sizeof reply));
+            if(frame[1]==0x4c) mp_load();
+            continue;
+        }
+#endif
         const uint8_t *reply = id;
 #ifdef ATARI_USB_SCALE
         uint8_t status[8] = {0};
