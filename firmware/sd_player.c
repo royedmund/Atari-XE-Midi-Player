@@ -4,6 +4,11 @@
 #ifdef ATARI_TRACKER
 #include "tracker_telemetry.h"
 static tracker_telemetry telemetry;
+#include "player_metadata.h"
+static player_metadata metadata;
+static bool duration_wait(uint64_t us,void *v){
+    *(uint64_t *)v+=us;return true;
+}
 #endif
 #include "pico/stdlib.h"
 #include "otg_midi.h"
@@ -107,33 +112,50 @@ void mp_load(void){
     FRESULT close_rc=f_close(&f);
     if(rc!=FR_OK||close_rc!=FR_OK||got!=n){fail(MP_E_FILE);return;}
     size=got;
+#ifdef ATARI_TRACKER
+    uint64_t duration=0;
+    if(smf_run(song,size,duration_wait,NULL,&duration)){fail(MP_E_SMF);return;}
+    meta_reset(&metadata,(unsigned)duration);
+#else
     if(smf_run(song,size,NULL,NULL,NULL)){fail(MP_E_SMF);return;}
+#endif
     set(MP_LOADED);
 }
 bool mp_start(void){
     if(mp_state()!=MP_LOADED)return false;
 #ifdef ATARI_TRACKER
     tracker_reset(&telemetry);
+    meta_reset(&metadata,atomic_load(&metadata.duration));
 #endif
     atomic_store(&stop,false);set(MP_PLAYING);return true;
 }
 void mp_stop(void){if(mp_state()==MP_PLAYING)atomic_store(&stop,true);}
 void mp_abort(void){if(mp_state()==MP_PLAYING)fail(MP_E_USB);}
-typedef struct {uint64_t due;} Clock;
+typedef struct {uint64_t due,start;} Clock;
+#ifdef ATARI_TRACKER
+static void publish_elapsed(const Clock *c,uint64_t now){
+    uint64_t delta=now-c->start;
+    unsigned total=atomic_load(&metadata.duration);
+    atomic_store(&metadata.elapsed,delta>total?total:(unsigned)delta);
+}
+#endif
 static bool wait_us(uint64_t us,void *v){
     Clock *c=v;c->due+=us;
-    while(time_us_64()<c->due){
+    for(;;){
         if(atomic_load(&stop)||hcd_port_speed()!=HCD_SPEED_FULL)return false;
-        uint64_t now=time_us_64();if(now>=c->due)break;
+        uint64_t now=time_us_64();
+#ifdef ATARI_TRACKER
+        publish_elapsed(c,now);
+#endif
+        if(now>=c->due)return true;
         uint64_t left=c->due-now;sleep_us(left>2000?2000:(uint32_t)left);
     }
-    return !atomic_load(&stop)&&hcd_port_speed()==HCD_SPEED_FULL;
 }
 static bool send(uint8_t s,uint8_t a,uint8_t b,void *ctx){
     (void)ctx;
     bool ok=otg_send(s>>4,s,a,b,false);
 #ifdef ATARI_TRACKER
-    if(ok)tracker_note(&telemetry,s,a,b);
+    if(ok){tracker_note(&telemetry,s,a,b);meta_event(&metadata,s,a,b);}
 #endif
     return ok;
 }
@@ -148,8 +170,12 @@ static bool panic_all(void){
     return ok;
 }
 bool mp_play(void){
-    Clock clock={time_us_64()};
+    uint64_t start=time_us_64();Clock clock={start,start};
     int rc=smf_run(song,size,wait_us,send,&clock);
+#ifdef ATARI_TRACKER
+    publish_elapsed(&clock,time_us_64());
+    if(rc==0)atomic_store(&metadata.elapsed,atomic_load(&metadata.duration));
+#endif
     bool stopped=atomic_load(&stop);
     bool ok=panic_all();
     if(!ok||rc==3||(rc==2&&!stopped)){fail(MP_E_USB);return false;}
@@ -169,4 +195,5 @@ void mp_peak_reply(uint8_t r[56]){
     memcpy(r,"TRK!",4);r[4]=(uint8_t)mp_state();r[5]=(uint8_t)atomic_load(&err);
     r[6]=(uint8_t)slot;r[7]=0;tracker_peaks(&telemetry,r+8);
 }
+void mp_metadata_reply(unsigned channel,uint8_t r[40]){meta_reply(&metadata,channel,r);}
 #endif

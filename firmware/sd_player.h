@@ -18,5 +18,6 @@ void mp_reply(uint8_t r[8]);
 #ifdef ATARI_TRACKER
 void mp_tracker_reply(uint8_t r[56]);
 void mp_peak_reply(uint8_t r[56]);
+void mp_metadata_reply(unsigned channel,uint8_t r[40]);
 #endif
 #endif

@@ -126,7 +126,7 @@ int main(void)
 #ifdef ATARI_SD_DISK
 #ifdef ATARI_SD_PLAYER
 #ifdef ATARI_TRACKER
-    static const uint8_t id[8] = {'M','I','D','I',ATARI_FW_MAJOR,ATARI_FW_MINOR,127,ATARI_FW_PATCH};
+    static const uint8_t id[8] = {'M','I','D','I',ATARI_FW_MAJOR,ATARI_FW_MINOR,255,ATARI_FW_PATCH};
 #else
     static const uint8_t id[8] = {'M','I','D','I',ATARI_FW_MAJOR,ATARI_FW_MINOR,31,ATARI_FW_PATCH};
 #endif
@@ -218,6 +218,13 @@ int main(void)
         }
 #ifdef ATARI_SD_PLAYER
 #ifdef ATARI_TRACKER
+        if(frame[1]==0x4d){ /* M: counter and selected GM instrument */
+            uint8_t reply[40];
+            if(frame[3]||frame[2]<1||frame[2]>16){send_byte(0x4e);continue;}
+            mp_metadata_reply(frame[2],reply);
+            send_byte(0x41);sleep_us(1000);send_byte(0x43);sleep_us(1000);
+            send_bytes(reply,sizeof reply);send_byte(checksum(reply,sizeof reply));continue;
+        }
         if(frame[1]==0x54 || frame[1]==0x56) { /* T: legacy snapshot; V: interval peaks */
             uint8_t reply[56];
             if(frame[2]||frame[3]) {send_byte(0x4e);continue;}
