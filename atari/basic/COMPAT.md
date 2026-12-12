@@ -1,6 +1,6 @@
 # Atari MIDI software — compatibility and disk research
 
-Reviewed 13 December 2026 AEDT. Eight supplied ATRs, plus the original MIDI Music System ATR; the two MMS images are byte-identical (SHA-256 6ed82a6f0f4bf5450c37a1ca5af43ee1e5c2fb7b636887aa714076c3057a95ff). Read ATR headers and DOS-style directory sectors 361–368; extracted selected files using sector chains. This is source/file inspection, not emulator execution or hardware validation. No disk images, binaries, historical program source or music files are redistributed.
+Reviewed 13 December 2026 AEDT. Eight supplied ATRs, plus the original MIDI Music System ATR; the two MMS images are byte-identical (SHA-256 6ed82a6f0f4bf5450c37a1ca5af43ee1e5c2fb7b636887aa714076c3057a95ff). Read ATR headers and DOS-style directory sectors 361–368; extracted selected files using sector chains. This is source/file inspection, not emulator execution or hardware validation. No disk images, binaries or music files are redistributed. Terpin's explicitly public-domain assembly is archived separately.
 
 | Supplied disk | Observed files / evidence | Candidate use |
 |---|---|---|
@@ -19,7 +19,7 @@ The 90 KB images are 720 x 128-byte sectors; MIDI Pattern Editor and MIDI Sequen
 
 The supplied MIDIHW.TXT identifies the original March 1991 Usenet posting. MIDI.ASM identifies Christopher Terpin (1989, revised 1991) and explicitly declares the assembly source public domain. MIDI.BAS contains recorder menu strings and embedded machine-code DATA. Its separate licence was not established.
 
-The assembly documents a USR entry at 39168 ($9900), with commands I (install V: CIO handler), C (restore normal serial I/O), R (record to buffer), P (play buffer). BASIC writes MIDI via PUT on an open V: channel. Its direct POKEY registers and serial interrupt handling are specific to that original interface, not the Pico protocol. Do not execute its raw serial driver against a live shared SIO bus. Retain attribution if adapting public-domain source; do not infer permission for the entire disk.
+The assembly documents a USR entry at 39168 ($9900), with commands I (install V: CIO handler), C (restore normal serial I/O), R (record to buffer), P (play buffer). BASIC writes MIDI via PUT on an open V: channel. Its direct POKEY registers and serial interrupt handling are specific to that original interface, not the Pico protocol. Do not execute its raw serial driver against a live shared SIO bus. Retain attribution if adapting public-domain source; do not infer permission for the entire disk. The original assembly is now preserved in [reference/terpin](reference/terpin/README.md).
 
 For our own API: keep GOSUB transport available, then consider a separate native CIO handler for BASIC OPEN/PUT/GET and a safe buffered USR interface. Negotiate device capabilities, bound buffers, serialize SIO access, expose queue/overflow status, keep timing on the Pico and preserve disk/update operations. No assignment of new device IDs or command bytes in this checkpoint.
 
@@ -37,3 +37,7 @@ For our own API: keep GOSUB transport available, then consider a separate native
 
 Next: inspect Terpin's public-domain assembly API and tokenized BASIC recorder further; design native send/receive shared with MIDIMON. Investigate HOOK.BAS and MIDITrack III file layout, then pattern and sequencer import. Keep existing working firmware unchanged until bench tests. See [BASIC toolkit](README.md), [project links](REFERENCES.md), [MIDIMON roadmap](../../docs/midimon-roadmap.md), [compatibility checkpoint](../../docs/picosio-midi-compatibility.md).
 
+
+## Terpin native port — planned
+
+[Historical public-domain source and porting notes](reference/terpin/README.md) | [PORT issue #1](https://github.com/royedmund/Atari-XE-Midi-Player/issues/1). Original driver is not compatible with native Pico SIO; do not execute it on the shared bus.

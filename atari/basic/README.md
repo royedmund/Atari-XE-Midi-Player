@@ -1,6 +1,6 @@
 # MiDi PICO BASIC developer toolkit — preview 0.1
 
-Original GOSUB routines for the native Pico SIO device $6D/unit 1. No firmware change, no legacy MIDIMATE emulation. The user-supplied MIDI Music System ATR was inspected (18 files: DOS.SYS, DUP.SYS, AUTORUN.SYS, 12 HLP files, three MUS compositions). No separately named BASIC program/listing was present; the executable was not reverse engineered. Channel assignment, phrases, tempo, note entry and keyboard transpose are useful design references. No third-party assets redistributed.
+Original GOSUB routines for the native Pico SIO device $6D/unit 1. No firmware change, no legacy MIDIMATE emulation. The user-supplied MIDI Music System ATR was inspected (18 files: DOS.SYS, DUP.SYS, AUTORUN.SYS, 12 HLP files, three MUS compositions). No separately named BASIC program/listing was present; the executable was not reverse engineered. Channel assignment, phrases, tempo, note entry and keyboard transpose are useful design references. The public-domain Terpin assembly is archived separately as a historical reference; no original BASIC recorder or third-party binaries are redistributed.
 
 ## Getting started
 
@@ -42,3 +42,7 @@ See [historical and developer references](REFERENCES.md) and [uploaded disk inve
 ## Verification
 
 Static listing order and length checks only; not executed in emulator or on hardware. Test identity, USB, scale, SD load/play/status/stop and error cases before putting on the working BOOT.ATR. Preserve existing firmware and disk image.
+
+## Terpin native port — planned
+
+[Historical public-domain source and porting notes](reference/terpin/README.md) | [PORT issue #1](https://github.com/royedmund/Atari-XE-Midi-Player/issues/1). Original driver is not compatible with native Pico SIO; do not execute it on the shared bus.

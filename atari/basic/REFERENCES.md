@@ -1,6 +1,6 @@
 # MIDI programming and workstation research
 
-Reference only; no third-party code, binaries or music imported. Verify licences before reuse.
+Reference only; the explicitly public-domain Terpin assembly is archived for study. No third-party binaries or music imported. Verify licences before reuse.
 
 - [Christopher Terpin's Homemade MIDI Interface, 1991](https://atari8.com/hardware/diy-midi-interface): especially relevant; Atari BASIC USR interface to a machine-code driver. [Original part 1](https://usenet.trashworldnews.com/?thread=433476), [part 2 with driver and BASIC examples](https://usenet.trashworldnews.com/?thread=433457). Study programmer-facing API, not legacy electrical timing.
 - [MIDI Music System / MIDIMax review](https://www.atarimagazines.com/v8n1/midimaxreview.php): Lee Actor and Gary Levenberg's historical music editing approach; supplied ATR has executable/help/music, not identified BASIC source.
@@ -22,3 +22,7 @@ See [disk inventory and compatibility matrix](COMPAT.md) for source findings, de
 - [MIDI-SIO](https://github.com/GSoftwareDevelopment/MIDI-SIO) — MIDIMATE/MIDIBox transport reference.
 - [MyTek SIO2MIDI](https://ataribits.weebly.com/midi.html) — legacy interface reference.
 - [Native MIDIMON development](https://github.com/royedmund/Atari-XE-Midi-Player/tree/midimon-v040) — experimental input transport.
+
+## Terpin native port — planned
+
+[Historical public-domain source and porting notes](reference/terpin/README.md) | [PORT issue #1](https://github.com/royedmund/Atari-XE-Midi-Player/issues/1). Original driver is not compatible with native Pico SIO; do not execute it on the shared bus.
