@@ -1,8 +1,8 @@
 # MIDI Master — 2 Bit Systems (1986)
 
-Status: **REFERENCE / PORT CANDIDATE / DAMAGED IMAGE SUSPECTED**. Inspected 13 December 2026 AEDT. No application, firmware or historical binaries redistributed.
+Status: **REFERENCE / PORT CANDIDATE / REPLACEMENT IMAGE STRUCTURALLY VALID; RUNTIME UNTESTED**. Inspected 13 December 2026 AEDT. No application, firmware or historical binaries redistributed.
 
-## Image identity and integrity
+## Earlier damaged images — historical findings
 
 Midi Master(1).atr is identical by SHA-256 to the previously catalogued Midi Master.atr: 92176 bytes, 720 x 128-byte sectors, SHA-256 3fcb5acb22a1f706a532c9295969d5cffbcae3480fc6465fb88d8f983808df60. DOS-style directory lists 23 files. Sector-chain extraction recovered 23 payloads, but a serious anomaly exists: sector byte offset 2 is $82 in 586 sectors and zero in the other 134 sectors. Every 125-byte payload block in the eight executables has $82 at offset 2. Standard XEX parsing fails after the first apparent segment; initial load addresses appear altered (e.g. SEQ $2882 vs RUNAD $2800). Some directory sector counts also contain the anomalous high byte. This pattern strongly suggests systematic data corruption; cause unknown. Do not patch by guessing missing bytes or treat these binaries/data as valid. Obtain an independently preserved clean copy and compare; no emulator or physical run attempted.
 
@@ -37,3 +37,9 @@ Prioritize original native keyboard split/transpose and channel routing after bi
 - [Atarimania MIDI Master II entry](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-midi-master-ii-41079) — later variant; exact compatibility and redistribution rights unverified.
 - [Preserved software collection index](https://ftp.pigwa.net/stuff/collections/Atari%208bit%20Preserved%20Software%202022-06-27/) — lists 1986 disk archive, not downloaded or checksum-verified.
 - [Native MIDIMON roadmap](../../../../docs/midimon-roadmap.md), [Terpin CIO port](../terpin/README.md), [Sygit sequencer research](../midiseq/README.md).
+
+## Replacement image — structural validation passed
+
+User supplied MIDI Master(2).atr alongside the [Atarimania MIDI Master entry](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-midi-master-18625). Size 92176 bytes, SHA-256 `0d85356945095384d2ec47dc58c42f1e0e5d791e6fb8e45ddcf07bffc0f43da3`. Direct byte comparison against the earlier 3fcb5acb... image finds exactly 585 differing bytes, all at zero-based offset 2 within their 128-byte sectors. Only two sectors of the replacement have $82 at that offset. All 23 DOS directory entries were extracted; declared sector counts match the traversed chains. All eight application XEX files parse completely as valid bounded segments, with RUNAD vectors: SEQ, MPLAY, APLAY, DXV and DX7V $2800; CZV $6000; SPLIT $7000; CZMENU $8000. MASTER is not an XEX; format remains unconfirmed. This is strong evidence that the replacement is substantially intact; no runtime, audio, hardware or original-master provenance verification performed. Use this copy for future emulator research, retain the damaged copies separately, and keep all images private.
+
+Atarimania credits Colin J. Hughes and Dave Woodhouse, publisher/developer 2 Bit Systems, 1986, machine language, commercial licence. The entry offers a dump and manual but explicitly notes missing original tape and disk images. The supplied ATR was not compared against its downloadable dump, and is not established as an original distribution master. Do not redistribute commercial executables or patched binaries without appropriate permission. Existing native SIO port remains a future task.

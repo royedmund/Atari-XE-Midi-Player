@@ -56,4 +56,4 @@ Next: inspect Terpin's public-domain assembly API and tokenized BASIC recorder f
 
 ## MIDI Master — research candidate
 
-[Application inventory, disk integrity findings and porting opportunities](reference/midimaster/README.md). Supplied copies show systematic sector corruption; do not use them as a validated executable baseline. [Page 6 operating guide](https://www.page6.org/pd_lib/page6/pd_midimaster.htm) provides a valuable historical design reference.
+[Application inventory, disk integrity findings and porting opportunities](reference/midimaster/README.md). The earlier two copies show systematic sector corruption; replacement MIDI Master(2).atr passes all eight application XEX structure checks. Runtime validation remains pending. [Atarimania original title entry](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-midi-master-18625). [Page 6 operating guide](https://www.page6.org/pd_lib/page6/pd_midimaster.htm) provides a valuable historical design reference.
