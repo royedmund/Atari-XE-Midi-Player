@@ -12,13 +12,13 @@ Maintained index of gathered tools, applications, source, disk images and resear
 
 ## Supplied disk inventory — verified locally
 
-Twelve mounted ATR files represent eight unique images (including four duplicate copies). The following SHA-256 values, lengths and DOS-style directory names were checked against those files in this session. Duplicate names refer to byte-identical content. Keep original files privately; this repository does not host the ATRs, historical applications or demo music. DOS directory inspection is not a boot test or proof of every file chain.
+Thirteen catalogued ATR files represent eight unique images (including five duplicate copies). The following SHA-256 values, lengths and DOS-style directory names were checked against those files in this session. Duplicate names refer to byte-identical content. Keep original files privately; this repository does not host the ATRs, historical applications or demo music. DOS directory inspection is not a boot test or proof of every file chain.
 
 | Original filename and aliases | Bytes | SHA-256 |
 |---|---:|---|
 | Home Made Midi Interface.atr; Home Made Midi Interface(1).atr | 92176 | `19e4dec3906354ea64c803062bd1b4e4e709983acf503dcbc1b45cffde6fa8f1` |
 | Midi Interface.atr | 92176 | `cf8a008c5f3066d704169d145d42a193fb0ffd4206de01e5dd68a74ff2d8e7c7` |
-| Midi Master.atr | 92176 | `3fcb5acb22a1f706a532c9295969d5cffbcae3480fc6465fb88d8f983808df60` |
+| Midi Master.atr; Midi Master(1).atr | 92176 | `3fcb5acb22a1f706a532c9295969d5cffbcae3480fc6465fb88d8f983808df60` |
 | Midi Music System -basic.atr; Midi Music System -basic(1).atr | 92176 | `6ed82a6f0f4bf5450c37a1ca5af43ee1e5c2fb7b636887aa714076c3057a95ff` |
 | Midi Pattern Editor 2.3.atr | 133136 | `d2b389ee58a65fc2b709425597a0958b852ba891e8da53cf68a78fddc400a91d` |
 | Midi Sequencer.atr; Midi Sequencer(1).atr | 133136 | `1afede9eb7514bc160e15081a874f19033232926c3988c95502cb4e0429e54ce` |
@@ -92,3 +92,5 @@ External links retained from earlier research; not freshly availability- or lice
 Add discoveries with link or private filename, original author, licence status, what we learned and port/format-test status. Keep historic binaries, manuals, arrangements and disk images private unless permission is established; never infer that a porting candidate is already compatible. No firmware or application change in this catalogue update.
 
 - [MIDITrack III Track Stripper — decoded BASIC and raw disk format research](../atari/basic/reference/mt3strip/README.md). Duplicate ATR checksum confirmed; cross-checked against earlier MT3 image. [Atari BASIC token table](https://slackware.uk/~urchlay/repos/bw-atari8-tools/tree/bas.h?h=0.2.1&id=d4942ad6efac89f7228264d8c124c0ae9c47245f) and [atariconv](https://github.com/mistalro/atariconv) are additional BASIC research resources.
+
+- [MIDI Master — application inventory, disk corruption finding and historical manuals](../atari/basic/reference/midimaster/README.md). Exact duplicate hash confirmed. Obtain a clean image before porting.
