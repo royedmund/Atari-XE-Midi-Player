@@ -69,3 +69,7 @@ V0.3.4 was compiled with ATARI_DISK_WRITE=ON, ATARI_UPDATE_FLASH=ON and ATARI_UP
 A PC text listing must use ATASCII EOL $9B for Atari BASIC ENTER. Windows CR/LF imports caused LOAD error 21 and ENTER followed by an empty LIST. The working ATR was repaired outside the emulator and the corrected MIDITEST.LST loaded and ran on the physical XEGS. Preserve binary transfers of ATASCII listings; do not redistribute the copyrighted DOS XE boot image.
 
 The V0.3.4 SAVE created a native tokenised MIDITEST.BAS on the disk. Next cold boot, LOAD it and RUN to confirm version and persistence. Use the combined updater build from [firmware-update.md](firmware-update.md), not a new manual BOOTSEL flash.
+
+## Four-drive starter set — prepared offline
+
+[Disk preparation, manifest and reproduction instructions](four-drive-starter.md) for BOOT.ATR, DEV.ATR, MUSIC.ATR and WORK.ATR. Host structure checks passed; emulator and physical multi-drive operation remain unverified. The private ATR binaries are not in GitHub; firmware remains D1-only.

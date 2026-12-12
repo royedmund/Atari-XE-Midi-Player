@@ -104,3 +104,7 @@ Add discoveries with link or private filename, original author, licence status, 
 - [MIDI Master II (1992)](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-midi-master-ii-41079) — Gralin International re-release, commercial as catalogued. Supplied ATR contains identical disk data to the good MIDI Master copy; see [comparison](../atari/basic/reference/midimaster/README.md#midi-master-ii-1992--supplied-image-comparison).
 
 - [1991 MIDI interface artwork and Atari Artist BASIC loader](../atari/basic/reference/midiinterface/README.md) — duplicate verified, all five compressed pictures decoded. [Koala picture format](https://old-file-viewer.bobpritchett.com/docs/atari-8-bit-picture-format) and [RECOIL](https://recoil.sourceforge.net/) added as graphics resources.
+
+## Four-drive starter set — prepared offline
+
+[Disk preparation, manifest and reproduction instructions](four-drive-starter.md) for BOOT.ATR, DEV.ATR, MUSIC.ATR and WORK.ATR. Host structure checks passed; emulator and physical multi-drive operation remain unverified. The private ATR binaries are not in GitHub; firmware remains D1-only.

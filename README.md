@@ -216,3 +216,7 @@ Our initial prototype will omit the display, buttons and cassette/turbo support.
 - [TRS-80 Orchestra MIDI](https://github.com/royedmund/TRS-80-Model-III-Orchestra-Midi) — related native RP2350 MIDI engine; evaluate protocol and scheduler reuse, not Atari serial electrical assumptions.
 
 External projects are references only unless applicable permissions and integration are reviewed.
+
+## Four-drive starter set — prepared offline
+
+[Disk preparation, manifest and reproduction instructions](docs/four-drive-starter.md) for BOOT.ATR, DEV.ATR, MUSIC.ATR and WORK.ATR. Host structure checks passed; emulator and physical multi-drive operation remain unverified. The private ATR binaries are not in GitHub; firmware remains D1-only.

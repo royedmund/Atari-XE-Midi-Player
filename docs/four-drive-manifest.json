@@ -1,0 +1,60 @@
+{
+  "BOOT.ATR": {
+    "bytes": 92176,
+    "sha256": "d5726f7bb26367778955d501c5ef4748f1159c7d80033c669393e5d97385f91d",
+    "free_250_byte_blocks": 83,
+    "write_protected": true,
+    "files": {
+      "DOSXE.SYS": 14224,
+      "RDRIVER.SYS": 212,
+      "AUTORUN.SYS": 96,
+      "PICOUPD.XEX": 1972,
+      "MIDITEST.BAS": 552,
+      "MIDIPLAY.XEX": 5747,
+      "MCPMATE.XEX": 19849,
+      "DOSPROBE.XEX": 1244,
+      "TEST.MID": 53,
+      "PICOSD.DRV": 461,
+      "MCPPICO.XEX": 7289,
+      "MIDIPICO.XEX": 9633
+    }
+  },
+  "DEV.ATR": {
+    "bytes": 92176,
+    "sha256": "8ea47c093e3bd7c09cc7dd812134241fbe28c48452be7984e86577922a57a234",
+    "free_250_byte_blocks": 274,
+    "write_protected": false,
+    "files": {
+      "MIDIMON.XEX": 4361,
+      "PICOUPD.XEX": 1972,
+      "DOSPROBE.XEX": 1244,
+      "PICOSD.DRV": 461,
+      "MIDITEST.BAS": 552,
+      "MIDIDEMO.LST": 2185,
+      "MIDILIB.LST": 1651,
+      "MIDISD.LST": 2218,
+      "README.TXT": 252
+    }
+  },
+  "MUSIC.ATR": {
+    "bytes": 92176,
+    "sha256": "28b3b1792c857f50519e71ac787bf36f5a5a7d39f1e395cfaab4a26f398c351f",
+    "free_250_byte_blocks": 341,
+    "write_protected": false,
+    "files": {
+      "CHORDS.MID": 136,
+      "README.TXT": 183,
+      "SCALE.MID": 100
+    }
+  },
+  "WORK.ATR": {
+    "bytes": 92176,
+    "sha256": "8c77379311c758f961316cea62fa73bff658ae20b2333609804d17897c861a44",
+    "free_250_byte_blocks": 343,
+    "write_protected": false,
+    "files": {
+      "DISKTEST.LST": 66,
+      "README.TXT": 120
+    }
+  }
+}
