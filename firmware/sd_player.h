@@ -15,4 +15,7 @@ void mp_stop(void);
 bool mp_play(void);
 void mp_abort(void);
 void mp_reply(uint8_t r[8]);
+#ifdef ATARI_TRACKER
+void mp_tracker_reply(uint8_t r[56]);
+#endif
 #endif
