@@ -25,3 +25,7 @@ V0.3.4 was compiled with ATARI_DISK_WRITE=ON, ATARI_UPDATE_FLASH=ON and ATARI_UP
 5. V0.4: D1 BOOT.ATR, D2 DEV.ATR, D3 MUSIC.ATR, D4 WORK.ATR. Keep D1 protected by default after moving development to D2. Larger ATR geometries and general MIDI commands follow.
 
 See [firmware update procedure](firmware-update.md) and [boot disk commissioning](boot-disk.md). Keep local builds, ATRs and full flash backups; do not overwrite them. No hardware changes or routine BOOTSEL provisioning required for the next tests.
+
+## 13 December 2026 — MiDi PICO panel milestone
+
+Physical XEGS display confirms the new V0.3.9-style metadata/status panel and segmented meters. SONG2.MID reports PLAYING and USB 002; elapsed/total and instrument label are populated. V0.3.9 firmware source integrated from panel-v039; V0.3.8 checkpoint retained. Build/package/installed version logs and full audible and cold-boot regression still pending. See [panel checkpoint](midipico-panel.md). Next: channel label alignment, selection highlight, consolidated browser and status, then transport controls.

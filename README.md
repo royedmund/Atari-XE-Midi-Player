@@ -81,6 +81,12 @@ The original MIDICar MIDIMATE bundle launches on XEGS/DOS XE but reports I/O err
 
 The operator's XEGS photograph shows the rebranded MiDi PICO Player with original-style segmented 16-channel meters, SONG4.MID PLAYING and USB 002. The RP2350 V0.3.8 candidate compiled and its image hash was verified; exact installed version, audible regression and cold boot remain to be confirmed. The new V peak-telemetry command retains legacy T compatibility. See [meter checkpoint](docs/midipico-meter.md).
 
+## MiDi PICO Player — V0.3.9 real-hardware panel milestone
+
+The physical Atari XEGS and Sony Trinitron now display the original-style segmented meters, continuous rules, decimal channel labels, status/counter panel, elapsed and total duration, progress bar and General MIDI instrument label. In the first photograph, SONG2.MID reports PLAYING, USB 002, elapsed 00:36 / 02:43 and CH 01 ACOUSTIC GRAND PIANO. The metadata display confirms the new M protocol is responding; the exact installed version, independent audio/timing regression and cold boot still require explicit verification.
+
+See [V0.3.9 hardware checkpoint and protocol](docs/midipico-panel.md). The firmware candidate from panel-v039 is now integrated on main; the V0.3.8 checkpoint remains in history. Based on [GSD&PARciO's original MIDICar Player](https://github.com/GSoftwareDevelopment/MIDICar-Player).
+
 ## Long-term goal: MIDI Music Workstation
 
 Inspired by the [original Atari Music Composer](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-music-composer-15784), the project will evolve from a MIDI file player into a keyboard-driven composition and sequencing workstation. All musical sound is produced by external General MIDI instruments; POKEY continues to handle SIO communications only. Phrase-based composition, notation, arrangement, GM instrument selection and Standard MIDI File export are planned. See the [workstation design proposal](docs/workstation.md). Existing hardware and player milestones remain the foundation.
