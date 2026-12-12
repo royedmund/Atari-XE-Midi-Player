@@ -33,3 +33,20 @@ Physical XEGS display confirms the new V0.3.9-style metadata/status panel and se
 ## Keyboard revision and proposed next milestone
 
 CTRL-optional cursor mapping documented for all current and future hierarchies. Keyboard-only executable rebuilt byte-for-byte; all mocked tests passed again. No firmware changes. Physical test pending. Next proposed milestone: native live MIDI monitor before recording; retain existing playback and storage. See [navigation](navigation.md) and [MIDIMON proposal](midimon-roadmap.md).
+
+
+## 13 December 2026 AEDT — native MIDIMON overnight checkpoint
+
+The experimental V0.4.0 receive implementation and native Atari diagnostic are on [midimon-v040](https://github.com/royedmund/Atari-XE-Midi-Player/tree/midimon-v040), commits 9584f5c and 4384da0. The V0.3.9 player remains the baseline on main. Host queue and mocked 6502 diagnostic tests were previously reported passing; the RP2350 SDK build, updater installation, real MIDI input and playback regression remain outstanding.
+
+The operator has selected the M-Audio Axiom 25 as the initial MIDI input controller because of bench space constraints. The Roland GAIA SH-01 will return later. Use the Axiom's physical DIN MIDI OUT to LEKATO MIDI IN, with separate appropriate Axiom power and MIDI Out From USB disabled. Retain LEKATO MIDI OUT to Roland SC-55 MIDI IN and the existing Pico 2 USB OTG/SIO arrangement. Do not change hardware or implement THRU for this initial test. The Axiom is a controller, so lack of SC-55 sound from incoming notes is expected until THRU is implemented.
+
+### Resume in the morning
+
+1. Preserve the existing BOOT.ATR and V0.3.9 update package. Fetch midimon-v040 and create the separate D:\Downloads\Atari-XE-Midi-Player-v040 worktree if not already created.
+2. Configure with ATARI_MIDIMON=ON, tracker/SD/updater/flash/TBYB options enabled and firmware version 0.4.0. Build atari_sio_updater. Verify ARM Secure, ROM version 0.1024, TBYB not bought and hash with picotool.
+3. Package build-update-040/UPDATE/ATARISIO.UPD, verify version 0.4.0 and review output before installing through PICOUPD.XEX.
+4. Use the privately supplied BOOT-MIDIMON.ATR (or MIDIMON.XEX) to test with playback stopped. Check flags 09, play/release a note, then test modulation, pitch bend, rotary encoders and pads. Exact MIDI messages depend on the controller preset. Watch dropped/malformed counters and test reconnect, ESC and existing player/DOS regression.
+5. Only after successful real input testing, progress to decoded scrolling events, channel filters and CTRL-optional navigation, followed by MIDI THRU and recording.
+
+No new hardware test, firmware compilation or installation was performed during this checkpoint. The controller photograph and DOS XE boot image remain outside the public repository. The earlier Atari player source archive still requires separate import.
