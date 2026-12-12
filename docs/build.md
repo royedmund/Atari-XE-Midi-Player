@@ -17,6 +17,6 @@ Copy build/atari_sio_test.uf2 to the Pico 2 in BOOTSEL mode. Transfer MIDITEST.X
 
 For testing without DOS or cc65, use the [Atari BASIC listing](../atari/MIDITEST.BAS). The separate V0.2 target was also compiled and successfully tested for audible USB MIDI scale playback. See [USB MIDI scale test](usb-scale-test.md) for the build and BASIC commands.
 
-## Next session
+## Combined storage and updater
 
-The V0.3 MicroSD disk target compiled and booted DOS XE on physical XEGS hardware. Use the separate build-disk directory and the [DOS XE boot disk setup](boot-disk.md) for controlled writable testing. The final local diagnostic diff has not been captured. Keep the V0.2 UF2 available for rollback.
+V0.3 DOS XE boot and V0.3.2 to V0.3.3 Atari-controlled SD firmware update have passed on real hardware. See [firmware update procedure](firmware-update.md) for exact build flags, initial non-trial baseline, trial candidates, partition provisioning and SD packaging. Keep the working local builds and full-flash backup. The CMake ATARI_UPDATE_TBYB option defaults OFF; explicitly set ON for subsequent trial candidates. Combined MIDI and writable ATR persistence remain to be tested.
