@@ -165,4 +165,8 @@ void mp_tracker_reply(uint8_t r[56]){
     memcpy(r,"TRK!",4);r[4]=(uint8_t)mp_state();r[5]=(uint8_t)atomic_load(&err);
     r[6]=(uint8_t)slot;r[7]=0;tracker_snapshot(&telemetry,r+8);
 }
+void mp_peak_reply(uint8_t r[56]){
+    memcpy(r,"TRK!",4);r[4]=(uint8_t)mp_state();r[5]=(uint8_t)atomic_load(&err);
+    r[6]=(uint8_t)slot;r[7]=0;tracker_peaks(&telemetry,r+8);
+}
 #endif

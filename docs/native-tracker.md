@@ -27,3 +27,6 @@ Optional ATARI_TRACKER build flag adds capability bit $20 (combined $3F). SIO de
 ## Verification
 
 The generated XEX passed host-side mocked 6502 tests: directory listing, cursor highlight, page bounds up to 64 entries, selection, playback/stop, channel bank changes, note rendering, display restore, old firmware gating, empty directory and USB/load errors. Rebuild matches the delivered binary. C11 telemetry host unit test passed. Disk image allocation/file-map checks and byte-for-byte preservation of the original files passed. Pico SDK build, emulator ANTIC/DOS behavior, real hardware keyboard/SIO/USB timing and playback remain unverified. Future: true event history, custom character set, pattern editor, joystick, MIDI recording and composition.
+
+
+See [MiDi PICO segmented-meter checkpoint](midipico-meter.md) for the subsequent V0.3.8 build and physical display evidence.

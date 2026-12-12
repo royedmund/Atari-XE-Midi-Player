@@ -126,7 +126,7 @@ int main(void)
 #ifdef ATARI_SD_DISK
 #ifdef ATARI_SD_PLAYER
 #ifdef ATARI_TRACKER
-    static const uint8_t id[8] = {'M','I','D','I',ATARI_FW_MAJOR,ATARI_FW_MINOR,63,ATARI_FW_PATCH};
+    static const uint8_t id[8] = {'M','I','D','I',ATARI_FW_MAJOR,ATARI_FW_MINOR,127,ATARI_FW_PATCH};
 #else
     static const uint8_t id[8] = {'M','I','D','I',ATARI_FW_MAJOR,ATARI_FW_MINOR,31,ATARI_FW_PATCH};
 #endif
@@ -218,10 +218,11 @@ int main(void)
         }
 #ifdef ATARI_SD_PLAYER
 #ifdef ATARI_TRACKER
-        if(frame[1]==0x54) { /* T: sampled MIDI note history */
+        if(frame[1]==0x54 || frame[1]==0x56) { /* T: legacy snapshot; V: interval peaks */
             uint8_t reply[56];
             if(frame[2]||frame[3]) {send_byte(0x4e);continue;}
-            mp_tracker_reply(reply);
+            if(frame[1]==0x56){mp_peak_reply(reply);reply[7]=(uint8_t)usb_status();}
+            else mp_tracker_reply(reply);
             send_byte(0x41);sleep_us(1000);send_byte(0x43);sleep_us(1000);
             send_bytes(reply,sizeof reply);send_byte(checksum(reply,sizeof reply));
             continue;
