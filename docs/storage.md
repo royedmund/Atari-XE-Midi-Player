@@ -19,6 +19,8 @@ Use the supplied DOS XE V1.00 single-density ATR first. Boot is verified. Valida
 
 Use these exact filenames at the FAT32 root. Initially each ATR is single-density 720 x 128 bytes (90 KiB data). Mount independently; missing or invalid images must not disable other drives. Device IDs are $31–$34. D1: is read-only by default; D2:–D4: writable after validation, honouring image protection. Larger geometry support is V0.4.1. These are design requirements, not implemented features.
 
+Reserve UPDATE/ at the FAT32 root for project-specific firmware packages; PICOUPD.XEX lives inside BOOT.ATR initially, then DEV.ATR. See [firmware updater design](firmware-update.md) (V0.3.2, proposed).
+
 ## Development workflow
 
 Use Altirra x64 on Windows 11 Pro to prepare and edit DOS-compatible ATR images and test software before transferring them to MicroSD. Keep master images backed up. Import diagnostics into a working copy of BOOT.ATR until D2: support is implemented, then move development utilities to DEV.ATR. Prefer ready-to-run BASIC or XEX diagnostics and minimal keyboard entry on real hardware. Power down the Pico before exchanging the card; emulator success does not verify real SIO, SD or MIDI hardware.
