@@ -61,6 +61,10 @@ V0.3.4 was compiled with ATARI_DISK_WRITE=ON, ATARI_UPDATE_FLASH=ON and ATARI_UP
 
 An optional firmware player and Atari BASIC control menu are now in source. Copy ordinary SMF files directly into the FAT32 MIDI folder as SONG1.MID through SONG9.MID; no MIDI ATR image is needed. The Pico loads and schedules the music and the Atari controls playback over SIO. See [build and commissioning instructions](docs/sd-midi-player.md). The new player is not yet compiled or tested on hardware. Establish this basic player first, then investigate MIDIMON and MIDICar compatibility.
 
+## V0.3.6 — MIDI folder listing (experimental)
+
+A new BASIC directory menu reads a bounded FAT32 MIDI folder snapshot directly from the Pico and selects songs by number. No SONGn.MID renaming is required; the existing numbered player stays compatible. Inspired by Pajero/Madteam's SIO2SD Configurator; no upstream code or binaries imported. See [directory build and commissioning](docs/midi-directory.md). Hardware testing remains pending.
+
 ## Long-term goal: MIDI Music Workstation
 
 Inspired by the [original Atari Music Composer](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-music-composer-15784), the project will evolve from a MIDI file player into a keyboard-driven composition and sequencing workstation. All musical sound is produced by external General MIDI instruments; POKEY continues to handle SIO communications only. Phrase-based composition, notation, arrangement, GM instrument selection and Standard MIDI File export are planned. See the [workstation design proposal](docs/workstation.md). Existing hardware and player milestones remain the foundation.
