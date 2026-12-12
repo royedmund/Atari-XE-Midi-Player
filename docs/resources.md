@@ -89,6 +89,10 @@ External links retained from earlier research; not freshly availability- or lice
 - [Firmware source](../firmware), [host tests](../tests), [technical documentation](.).
 - Proposed, not delivered: SEQ2MID, native CIO M: driver, MIDI recorder and BASIC pattern sequencer.
 
+## From historical research to native applications
+
+[Historical concept integration roadmap](historical-concepts.md) records how the collected projects inform our own applications, alongside separate legacy port and preservation work.
+
 ## Maintenance
 
 Add discoveries with link or private filename, original author, licence status, what we learned and port/format-test status. Keep historic binaries, manuals, arrangements and disk images private unless permission is established; never infer that a porting candidate is already compatible. No firmware or application change in this catalogue update.

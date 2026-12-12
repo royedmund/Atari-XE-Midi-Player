@@ -35,6 +35,10 @@ The helper reserves page six 1536–1607 (code 1536–1549, buffer 1568–1607),
 
 Provide Note On/Off, program change, CC, pitch bend, panic and input polling. Channel 1–16; notes/velocity/CC/program 0–127; GM display programs 1–128; bend 0–16383 (center 8192). Raw send requires a native firmware transport with bounded queues, flow control, retry deduplication and error/panic handling; share input design with [MIDIMON](../../docs/midimon-roadmap.md). No new command IDs assigned. The Pico should schedule timing-sensitive patterns. Examples: chords, scales, drum patterns, joystick instrument, keyboard monitor, game sound effects. THRU off by default. No raw MIDI output or input implemented by this preview.
 
+## Historical concepts to incorporate
+
+The [historical concept integration roadmap](../../docs/historical-concepts.md) links the original projects to proposed BASIC musical helpers, buffered CIO access, recording, phrase editing, storage inspection and graphics utilities. These are independent native implementations planned after transport qualification, not bundled legacy dependencies.
+
 ## Other projects worth studying
 
 See [historical and developer references](REFERENCES.md) and [uploaded disk inventory and compatibility matrix](COMPAT.md). Terpin's public-domain assembly driver and tokenized BASIC recorder are the strongest additional API references; no legacy driver is presently compatible without adaptation.

@@ -8,6 +8,10 @@ Brad Stewart's original Atari Music Composer (CXL4007, dated 1979) introduced an
 - [Atari Music Composer workflow and history](https://atari8.com/software/atari-music-composer)
 - [Historical Atari MIDI interfaces](https://www.atarimania.com/machines/atari-400-800-xl-xe/faq/55)
 
+## Historical concepts in native applications
+
+The [historical concept integration roadmap](historical-concepts.md) maps the collected MIDI projects to proposed native composer, sequencer, recorder, BASIC toolkit, performance routing and patch-management features. Native MIDI input/transport validation precedes advanced recording and live routing; the earlier delivery sequence remains a design outline, not a strict current release schedule.
+
 ## Additional development references
 
 - [6502.org tutorials](https://6502.org/tutorials/) — assembly techniques and optimisation reference.
