@@ -30,7 +30,7 @@ No TinyUSB or SD card is required for this test. See the [V0.2 validation record
 
 ## V0.3 — DOS XE boot verified on physical XEGS
 
-On 12 December 2026 AEDT, the operator compiled and flashed the combined disk/MIDI target, then successfully booted DOS XE V1.00 from BOOT.ATR on FAT32 MicroSD. The supplied bench photograph shows the DOS XE 1988 version 01.00 main menu on a Sony Trinitron. The initial mount failure was isolated by temporary local LED diagnostics (mount failure flashes the LED every 250 ms; success leaves it steady). The exact cause of the initial mount failure was not established. Directory access, writes, cold-reboot persistence and combined MIDI regression remain to be tested. See [boot disk setup](docs/boot-disk.md) and [session checkpoint](docs/session-checkpoint.md).
+On 12 December 2026 AEDT, the operator compiled and flashed the combined disk/MIDI target, then successfully booted DOS XE V1.00 from BOOT.ATR on FAT32 MicroSD. The supplied bench photograph shows the DOS XE 1988 version 01.00 main menu on a Sony Trinitron. The initial mount failure was isolated by temporary local LED diagnostics (mount failure flashes the LED every 250 ms; success leaves it steady). The exact cause of the initial mount failure was not established. Directory access, BASIC loading and initial writes subsequently passed; see the V0.3.4 milestone below. See [boot disk setup](docs/boot-disk.md) and [session checkpoint](docs/session-checkpoint.md).
 
 ## Agreed four-drive layout — V0.4 planned
 
@@ -49,7 +49,13 @@ On 12 December 2026 AEDT, a real Atari XEGS running DOS XE V1.00 updated its Ras
 
 **Special thanks to [Troy Schrapel (visrealm)](https://github.com/visrealm) and his [PICO9918 project](https://github.com/visrealm/pico9918).** Troy's excellent retrocomputer-hosted firmware update process, demonstrated by the PICO9918 Configurator, was the direct inspiration for this feature. Thank you, Troy, for sharing your work with the retrocomputing community. Our implementation uses Atari SIO and a MicroSD package rather than the PICO9918 VDP interface; the RP2350 A/B boot mechanism is based on Raspberry Pi's SDK and documentation.
 
-See [firmware update procedure and commissioning record](docs/firmware-update.md). One-time BOOTSEL provisioning is required; the initial V0.3.2 image must not be a trial image. Subsequent trial updates use TBYB. The next tests are combined USB MIDI playback, a second consecutive update (opposite partition), and controlled rollback/recovery. A/B does not imply that the previous image stays bootable after trial acceptance.
+See [firmware update procedure and commissioning record](docs/firmware-update.md). One-time BOOTSEL provisioning is required; the initial V0.3.2 image must not be a trial image. Subsequent trial updates use TBYB. Combined MIDI playback subsequently passed; see the V0.3.4 milestone below. Controlled rollback/recovery remains untested. A/B does not imply that the previous image stays bootable after trial acceptance.
+
+## V0.3.4 — writable ATR hardware milestone (12 December 2026 AEDT)
+
+V0.3.3 combined MIDI regression passed on the physical XEGS: SIO identification 77 73 68 73 0 3 7 3, initial USB_WAIT, audible C-major playback after reconnecting the LEKATO USB device, and final USB_DONE response 85 83 66 33 3 0 0 0 (SIO status 1). DOS XE directory access and BASIC ENTER from the repaired ATASCII listing passed. Under read-only V0.3.3, SAVE returned error 144.
+
+V0.3.4 was compiled with ATARI_DISK_WRITE=ON, ATARI_UPDATE_FLASH=ON and ATARI_UPDATE_TBYB=ON. The operator used the SD update workflow and then demonstrated ENTER "D1:MIDITEST.LST", SAVE "D1:MIDITEST.BAS", LIST, NEW and LOAD "D1:MIDITEST.BAS" without errors. Initial writable ATR operation is hardware-confirmed. The second firmware update is operator-reported and consistent with the change in write behaviour; explicit version identification and physical slot verification remain pending. Cold-boot saved-file persistence, LIST to disk, V0.3.4 MIDI regression and failed-trial recovery remain to be tested.
 
 ## Long-term goal: MIDI Music Workstation
 
@@ -59,7 +65,7 @@ Inspired by the [original Atari Music Composer](https://www.atarimania.com/games
 
 Atari SIO -> Pico 2 dispatcher -> virtual ATR disks on SPI MicroSD and native USB MIDI host -> LEKATO -> Roland SC-55 (GM1).
 
-Core 0 owns the SIO bus and FAT32 filesystem. Core 1 owns MIDI scheduling and native USB host. Load MIDI from SD into a bounded buffer before playback; avoid simultaneous filesystem calls from both cores. Preserve the original block-upload protocol as an optional fallback. One combined firmware is the long-term target. The separate V0.2 native USB MIDI scale target has passed its first real-hardware playback test; V0.3 fixed single-density D1: boot has passed on physical hardware; writes and combined MIDI regression remain untested; SMF integration remains future work.
+Core 0 owns the SIO bus and FAT32 filesystem. Core 1 owns MIDI scheduling and native USB host. Load MIDI from SD into a bounded buffer before playback; avoid simultaneous filesystem calls from both cores. Preserve the original block-upload protocol as an optional fallback. One combined firmware now provides virtual disk access, firmware updates and the native USB MIDI scale diagnostic. The separate V0.2 native USB MIDI scale target has passed its first real-hardware playback test; V0.3 fixed single-density D1: boot has passed on physical hardware; V0.3.3 combined MIDI regression and V0.3.4 initial SAVE/LOAD passed; cold-boot file persistence and SMF integration remain open.
 
 See [hardware plan](docs/hardware.md), [storage plan](docs/storage.md), [SIO protocol](docs/sio-protocol.md) and [build instructions](docs/build.md).
 
@@ -94,9 +100,9 @@ Use an independently powered Pico and USB host supply; do not join unrelated 5V 
 | V0.3 | Boot DOS XE from ATR on MicroSD | Hardware boot pass |
 | V0.3.1 | Writable ATR experiments | Deferred |
 | V0.3.2 | Non-trial A/B baseline and Atari updater | Hardware boot pass |
-| V0.3.3 | SD firmware update and cold boot | Hardware pass |
-| V0.3.4 | MIDI regression, second update and updater UI | Next |
-| V0.3.5 | Writable ATR, SAVE/LOAD persistence | Planned |
+| V0.3.3 | SD firmware update, cold boot and MIDI regression | Hardware pass |
+| V0.3.4 | Second SD update and writable D1 ATR | SAVE/LOAD pass; version and cold-boot persistence pending |
+| V0.3.5 | Updater UI and remaining storage tests | Planned |
 | V0.4 | Four mounted virtual drives D1:–D4: | Planned |
 | V0.4.1 | Larger ATR geometries | Proposed |
 | V0.5 | General-purpose MIDI commands from Atari BASIC | Planned |
@@ -108,7 +114,7 @@ Further goals include shared-bus qualification, legacy MIDI compatibility, highe
 
 ## Status
 
-V0.1 identification, V0.2 audible USB MIDI scale, V0.3 DOS XE boot and V0.3.2 to V0.3.3 Atari-controlled firmware update are hardware-confirmed. V0.3.3 cold boot and duplicate-version rejection passed. Writable ATR persistence, combined MIDI regression, second consecutive update, failed-trial recovery, long-duration/shared-bus qualification, multi-drive support and SMF integration remain unverified. The checked-in C updater client is an earlier read-only prototype; the tested PICOUPD.XEX was built separately. See the [session checkpoint](docs/session-checkpoint.md).
+V0.1 identification, V0.2 audible USB MIDI scale, V0.3 DOS XE boot and V0.3.2 to V0.3.3 Atari-controlled firmware update are hardware-confirmed. V0.3.3 cold boot and duplicate-version rejection passed. V0.3.3 MIDI regression and initial V0.3.4 writable ATR SAVE/LOAD passed. Explicit V0.3.4 identification, cold-boot saved-file persistence, V0.3.4 MIDI regression, failed-trial recovery, long-duration/shared-bus qualification, multi-drive support and SMF integration remain unverified. The checked-in C updater client is an earlier read-only prototype; the tested PICOUPD.XEX was built separately. See the [session checkpoint](docs/session-checkpoint.md).
 
 ## References
 
