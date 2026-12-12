@@ -35,6 +35,7 @@ endif()
 # Separate experimental RP2350 updater target. Existing targets are untouched.
 option(ATARI_BUILD_UPDATER "Build the RP2350 A/B firmware" OFF)
 option(ATARI_UPDATE_FLASH "Enable experimental flash programming" OFF)
+option(ATARI_SD_PLAYER "Enable experimental direct-SD Standard MIDI File player" OFF)
 option(ATARI_UPDATE_TBYB "Build trial image for a subsequent A/B update; OFF for initial provisioning" OFF)
 set(ATARI_FW_MAJOR 0 CACHE STRING "Firmware major version")
 set(ATARI_FW_MINOR 3 CACHE STRING "Firmware minor version")
@@ -51,6 +52,10 @@ if(ATARI_BUILD_UPDATER)
   math(EXPR ATARI_ROM_MINOR "${ATARI_FW_MINOR} * 256 + ${ATARI_FW_PATCH}")
   add_executable(atari_sio_updater sio_update_main.c sio_disk.c atr.c fw_update.c
     native_usb/usb_hcd.c native_usb/midi_desc.c native_usb/otg_midi.c)
+  if(ATARI_SD_PLAYER)
+    target_sources(atari_sio_updater PRIVATE sd_player.c smf_player.c)
+    target_compile_definitions(atari_sio_updater PRIVATE ATARI_SD_PLAYER=1)
+  endif()
   target_include_directories(atari_sio_updater PRIVATE native_usb)
   target_compile_definitions(atari_sio_updater PRIVATE ATARI_USB_SCALE=1 ATARI_SD_DISK=1
     ATARI_DISK_WRITE=$<BOOL:${ATARI_DISK_WRITE}> ATARI_UPDATE_FLASH=$<BOOL:${ATARI_UPDATE_FLASH}>
