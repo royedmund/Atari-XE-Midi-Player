@@ -71,3 +71,7 @@ SIO status 1 means transport success, not audible output. On error, replug the
 USB device; if a note is stuck, use the SC-55 panic/reset. No blind MIDI retry.
 Identification command I returns MIDI 0.2 capability byte 1 on new target.
 The old target remains MIDI 0.1 and does not implement U or C.
+
+## Combined firmware regression — V0.3.3 hardware pass
+
+12 December 2026 AEDT: DOS XE boot and BASIC ENTER from repaired MIDITEST.LST succeeded. Identification returned 77 73 68 73 0 3 7 3, SIO status 1. The USB query and scale request initially returned state 0 (USB_WAIT); after USB device reconnect, audible scale playback was confirmed by the operator's video and the final screenshot showed SIO status 1, 85 83 66 33 3 0 0 0 (USB_DONE). Native USB MIDI works in the combined disk/updater firmware. V0.3.4 regression is still pending. No claim of comprehensive USB hot-plug qualification.
