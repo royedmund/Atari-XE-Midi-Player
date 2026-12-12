@@ -29,3 +29,7 @@ See [firmware update procedure](firmware-update.md) and [boot disk commissioning
 ## 13 December 2026 — MiDi PICO panel milestone
 
 Physical XEGS display confirms the new V0.3.9-style metadata/status panel and segmented meters. SONG2.MID reports PLAYING and USB 002; elapsed/total and instrument label are populated. V0.3.9 firmware source integrated from panel-v039; V0.3.8 checkpoint retained. Build/package/installed version logs and full audible and cold-boot regression still pending. See [panel checkpoint](midipico-panel.md). Next: channel label alignment, selection highlight, consolidated browser and status, then transport controls.
+
+## Keyboard revision and proposed next milestone
+
+CTRL-optional cursor mapping documented for all current and future hierarchies. Keyboard-only executable rebuilt byte-for-byte; all mocked tests passed again. No firmware changes. Physical test pending. Next proposed milestone: native live MIDI monitor before recording; retain existing playback and storage. See [navigation](navigation.md) and [MIDIMON proposal](midimon-roadmap.md).

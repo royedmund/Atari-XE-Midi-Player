@@ -87,6 +87,14 @@ The physical Atari XEGS and Sony Trinitron now display the original-style segmen
 
 See [V0.3.9 hardware checkpoint and protocol](docs/midipico-panel.md). The firmware candidate from panel-v039 is now integrated on main; the V0.3.8 checkpoint remains in history. Based on [GSD&PARciO's original MIDICar Player](https://github.com/GSoftwareDevelopment/MIDICar-Player).
 
+## Single-key keyboard navigation — V0.3.9 Atari client revision
+
+The four physical cursor keys work without CTRL: `-` up, `=` down, `+` left and `*` right. CTRL combinations remain aliases. This applies to all future menus and navigation hierarchies. The delivered executable rebuilt byte-for-byte and passed mocked 6502 regressions; physical keyboard repeat remains to be checked. No firmware update required. See [navigation convention](docs/navigation.md).
+
+## Proposed next milestone — native MIDIMON
+
+Prioritise live USB MIDI input and a native Atari monitor before composition/recording; see [MIDIMON proposal](docs/midimon-roadmap.md). The proposed V0.4.0 designation would reprioritise the earlier V0.4 four-drive storage milestone, not remove it. No new monitor firmware implemented yet.
+
 ## Long-term goal: MIDI Music Workstation
 
 Inspired by the [original Atari Music Composer](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-music-composer-15784), the project will evolve from a MIDI file player into a keyboard-driven composition and sequencing workstation. All musical sound is produced by external General MIDI instruments; POKEY continues to handle SIO communications only. Phrase-based composition, notation, arrangement, GM instrument selection and Standard MIDI File export are planned. See the [workstation design proposal](docs/workstation.md). Existing hardware and player milestones remain the foundation.
