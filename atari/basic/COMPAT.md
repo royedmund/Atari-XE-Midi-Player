@@ -1,0 +1,39 @@
+# Atari MIDI software — compatibility and disk research
+
+Reviewed 13 December 2026 AEDT. Eight supplied ATRs, plus the original MIDI Music System ATR; the two MMS images are byte-identical (SHA-256 6ed82a6f0f4bf5450c37a1ca5af43ee1e5c2fb7b636887aa714076c3057a95ff). Read ATR headers and DOS-style directory sectors 361–368; extracted selected files using sector chains. This is source/file inspection, not emulator execution or hardware validation. No disk images, binaries, historical program source or music files are redistributed.
+
+| Supplied disk | Observed files / evidence | Candidate use |
+|---|---|---|
+| Home Made Midi Interface | MIDIHW.TXT, MIDI.BAS (tokenized, 5443 bytes), MIDI.ASM (12026 bytes) | Highest priority: BASIC-facing recorder/driver design |
+| Midi Track III Track Stripper -basic | HOOK.BAS (tokenized, 9827 bytes), RAMDISK.COM, AUTORUN.SYS | Track/sector extraction research; attribution Charles Faris; verify actual logic, formats and rights |
+| Midi Music System -basic | AUTORUN.SYS, 12 HLP files, MAPLE.MUS, BEE.MUS, VALKYRIE.MUS, DOS.SYS, DUP.SYS | Phrase editing, channel/voice assignment, tempo, composition UI; no separately named BASIC listing |
+| Midi Pattern Editor 2.3 | MPE2V3.COM, MIDITSO1.COM, MIDITSO2.COM, CAP and MPE examples | Pattern sequencing and format research |
+| Midi Sequencer | SEQ.COM, ZLACZE.PIC, FCOPY.COM, SEQ examples | Sequencing and file-format research |
+| Midi Master | MPLAY, APLAY, DXV, CZV, SPLIT, SEQ, DX7V, MASTER and AMS/MC/CZ/DX/SEQ data files | Sequencing, keyboard splitting and synth patch tools; verify each format |
+| Midi Interface | MIDICOMP.PIC, MIDIPCB.PIC, PICLOADA, FIG1–3.PIC, DISPLAY.TXT and other pictures | Historical interface artwork; DISPLAY.TXT concerns extended RAM bank display, not MIDI |
+| Midi Track III | Bootable-looking nonstandard boot data; DOS directory sectors do not contain a recognizable DOS 2-style directory | Investigate in Altirra with a read-only copy; filesystem and executable not identified |
+
+The 90 KB images are 720 x 128-byte sectors; MIDI Pattern Editor and MIDI Sequencer are 1040 x 128-byte sectors (enhanced density). The current Pico fixed single-density disk implementation cannot be assumed to mount enhanced-density images. DOS-style directory inspection is not validation of all file chains or bootability. Use copies and emulator before testing on physical Atari.
+
+## Christopher Terpin — original BASIC-facing MIDI driver
+
+The supplied MIDIHW.TXT identifies the original March 1991 Usenet posting. MIDI.ASM identifies Christopher Terpin (1989, revised 1991) and explicitly declares the assembly source public domain. MIDI.BAS contains recorder menu strings and embedded machine-code DATA. Its separate licence was not established.
+
+The assembly documents a USR entry at 39168 ($9900), with commands I (install V: CIO handler), C (restore normal serial I/O), R (record to buffer), P (play buffer). BASIC writes MIDI via PUT on an open V: channel. Its direct POKEY registers and serial interrupt handling are specific to that original interface, not the Pico protocol. Do not execute its raw serial driver against a live shared SIO bus. Retain attribution if adapting public-domain source; do not infer permission for the entire disk.
+
+For our own API: keep GOSUB transport available, then consider a separate native CIO handler for BASIC OPEN/PUT/GET and a safe buffered USR interface. Negotiate device capabilities, bound buffers, serialize SIO access, expose queue/overflow status, keep timing on the Pico and preserve disk/update operations. No assignment of new device IDs or command bytes in this checkpoint.
+
+## Compatibility categories
+
+| Project / family | Current relation to PicoSIO |
+|---|---|
+| Native BASIC toolkit, native MiDi PICO Player | Existing private SIO read/player protocol; toolkit itself still needs hardware tests |
+| MIDICar Player | Native SD driver prototype, existing project checkpoint; original MIDIMATE bundle not confirmed compatible |
+| MIDIMuse/MIDIMON | Native input adaptation in experimental midimon-v040 branch; original M: handler requires legacy transport |
+| Terpin recorder, MIDI Music System, MIDITrack III, Track Stripper, MIDI Master, MIDI Sequencer, MPE | Atari 8-bit research/porting candidates; exact original hardware or file API must be established per program; none verified on PicoSIO |
+| MIDI-SIO / MyTek SIO2MIDI | Driver/electrical compatibility references; original legacy mode not implemented |
+| MidiJoy / RASTER Music Tracker | Inspiration for performance and UI, not native Pico MIDI protocol |
+| David Snow Atari ST/Falcon programs | Algorithmic composition reference only, different computer platform |
+
+Next: inspect Terpin's public-domain assembly API and tokenized BASIC recorder further; design native send/receive shared with MIDIMON. Investigate HOOK.BAS and MIDITrack III file layout, then pattern and sequencer import. Keep existing working firmware unchanged until bench tests. See [BASIC toolkit](README.md), [project links](REFERENCES.md), [MIDIMON roadmap](../../docs/midimon-roadmap.md), [compatibility checkpoint](../../docs/picosio-midi-compatibility.md).
+

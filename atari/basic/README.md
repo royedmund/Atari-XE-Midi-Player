@@ -37,7 +37,7 @@ Provide Note On/Off, program change, CC, pitch bend, panic and input polling. Ch
 
 ## Other projects worth studying
 
-See [historical and developer references](REFERENCES.md).
+See [historical and developer references](REFERENCES.md) and [uploaded disk inventory and compatibility matrix](COMPAT.md). Terpin's public-domain assembly driver and tokenized BASIC recorder are the strongest additional API references; no legacy driver is presently compatible without adaptation.
 
 ## Verification
 

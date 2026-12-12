@@ -14,3 +14,11 @@ Reference only; no third-party code, binaries or music imported. Verify licences
 - [De Re Atari SIO programming](https://www.atariarchives.org/dere/displayfile.php?file=chapter8%2FCH8PRG6.SRC): existing project reference for the OS SIO interface.
 
 Prioritize Terpin for BASIC programming, MIDIMON for live input, MPE for pattern editing and MMS for phrase-oriented composition.
+
+## Additional uploaded Atari disk projects
+
+See [disk inventory and compatibility matrix](COMPAT.md) for source findings, density limitations and porting priorities. The Terpin disk contains explicitly public-domain MIDI.ASM and a tokenized MIDI.BAS recorder; the latter's licence remains unverified. Also includes MIDITrack III, Track Stripper, MIDI Master, MIDI Sequencer, MPE and historical interface artwork. These are research candidates, not claims of current native compatibility.
+
+- [MIDI-SIO](https://github.com/GSoftwareDevelopment/MIDI-SIO) — MIDIMATE/MIDIBox transport reference.
+- [MyTek SIO2MIDI](https://ataribits.weebly.com/midi.html) — legacy interface reference.
+- [Native MIDIMON development](https://github.com/royedmund/Atari-XE-Midi-Player/tree/midimon-v040) — experimental input transport.
