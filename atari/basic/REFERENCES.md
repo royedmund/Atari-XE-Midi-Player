@@ -1,0 +1,16 @@
+# MIDI programming and workstation research
+
+Reference only; no third-party code, binaries or music imported. Verify licences before reuse.
+
+- [Christopher Terpin's Homemade MIDI Interface, 1991](https://atari8.com/hardware/diy-midi-interface): especially relevant; Atari BASIC USR interface to a machine-code driver. [Original part 1](https://usenet.trashworldnews.com/?thread=433476), [part 2 with driver and BASIC examples](https://usenet.trashworldnews.com/?thread=433457). Study programmer-facing API, not legacy electrical timing.
+- [MIDI Music System / MIDIMax review](https://www.atarimagazines.com/v8n1/midimaxreview.php): Lee Actor and Gary Levenberg's historical music editing approach; supplied ATR has executable/help/music, not identified BASIC source.
+- [AtariBits MIDI software collection](https://ataribits.weebly.com/midi.html): Radek Sterba's MPE MIDI Pattern Editor and other Atari 8-bit software; study pattern entry and sequencing.
+- [Atarimania MIDI FAQ](https://www.atarimania.com/machines/atari-400-800-xl-xe/faq/55): MIDI Master by 2 Bit Systems (sequencer, patch editors), MIDITrack II/III, Maciej Sygit's MIDI Sequencer, Ireneusz Kuczek's Recorder MIDI and MIDI-Play; useful feature and file-format research.
+- [MidiJoy](https://github.com/fredlcore/midijoy): Atari application examples and live input/recording; joystick interface and POKEY sound, unlike our external GM output.
+- [MIDIMuse/MIDIMON](https://github.com/ivop/midimuse/tree/master/software/midimon): CIO M: interface and monitor; public-domain main source, check individual assets.
+- [MIDICar Player](https://github.com/GSoftwareDevelopment/MIDICar-Player): native driver design and UI.
+- [RASTER Music Tracker](https://github.com/raster-atari-org/RASTER-Music-Tracker): POKEY tracker/editor workflow, not native external MIDI output.
+- [David Snow's Atari MIDI programs](https://davidsnowmusic.org/atari_midi_programs.html): ST/Falcon algorithmic music and rhythm tools; inspiration only, not XE-compatible code.
+- [De Re Atari SIO programming](https://www.atariarchives.org/dere/displayfile.php?file=chapter8%2FCH8PRG6.SRC): existing project reference for the OS SIO interface.
+
+Prioritize Terpin for BASIC programming, MIDIMON for live input, MPE for pattern editing and MMS for phrase-oriented composition.
