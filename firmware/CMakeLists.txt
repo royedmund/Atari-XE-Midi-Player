@@ -35,6 +35,7 @@ endif()
 # Separate experimental RP2350 updater target. Existing targets are untouched.
 option(ATARI_BUILD_UPDATER "Build the RP2350 A/B firmware" OFF)
 option(ATARI_UPDATE_FLASH "Enable experimental flash programming" OFF)
+option(ATARI_UPDATE_TBYB "Build trial image for a subsequent A/B update; OFF for initial provisioning" OFF)
 set(ATARI_FW_MAJOR 0 CACHE STRING "Firmware major version")
 set(ATARI_FW_MINOR 3 CACHE STRING "Firmware minor version")
 set(ATARI_FW_PATCH 2 CACHE STRING "Firmware patch version")
@@ -54,7 +55,7 @@ if(ATARI_BUILD_UPDATER)
   target_compile_definitions(atari_sio_updater PRIVATE ATARI_USB_SCALE=1 ATARI_SD_DISK=1
     ATARI_DISK_WRITE=$<BOOL:${ATARI_DISK_WRITE}> ATARI_UPDATE_FLASH=$<BOOL:${ATARI_UPDATE_FLASH}>
     ATARI_FW_MAJOR=${ATARI_FW_MAJOR} ATARI_FW_MINOR=${ATARI_FW_MINOR} ATARI_FW_PATCH=${ATARI_FW_PATCH}
-    PICO_CRT0_IMAGE_TYPE_TBYB=1)
+    PICO_CRT0_IMAGE_TYPE_TBYB=$<BOOL:${ATARI_UPDATE_TBYB}>)
   target_link_libraries(atari_sio_updater PRIVATE pico_stdlib pico_multicore hardware_uart hardware_resets
     pico_fatfs pico_flash pico_bootrom pico_sha256 boot_uf2_headers)
   pico_enable_stdio_uart(atari_sio_updater 0)
