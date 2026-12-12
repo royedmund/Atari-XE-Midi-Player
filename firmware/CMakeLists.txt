@@ -31,3 +31,35 @@ if(PICO_FATFS_PATH)
   pico_enable_stdio_usb(atari_sio_disk 0)
   pico_add_extra_outputs(atari_sio_disk)
 endif()
+
+# Separate experimental RP2350 updater target. Existing targets are untouched.
+option(ATARI_BUILD_UPDATER "Build the RP2350 A/B firmware" OFF)
+option(ATARI_UPDATE_FLASH "Enable experimental flash programming" OFF)
+set(ATARI_FW_MAJOR 0 CACHE STRING "Firmware major version")
+set(ATARI_FW_MINOR 3 CACHE STRING "Firmware minor version")
+set(ATARI_FW_PATCH 2 CACHE STRING "Firmware patch version")
+if(ATARI_BUILD_UPDATER)
+  if(NOT PICO_FATFS_PATH OR NOT PICO_BOARD STREQUAL "pico2")
+    message(FATAL_ERROR "Updater requires pico2 and PICO_FATFS_PATH")
+  endif()
+  foreach(v ATARI_FW_MAJOR ATARI_FW_MINOR ATARI_FW_PATCH)
+    if(NOT ${v} MATCHES "^[0-9]+$" OR ${v} GREATER 255)
+      message(FATAL_ERROR "Firmware version components must be 0..255")
+    endif()
+  endforeach()
+  math(EXPR ATARI_ROM_MINOR "${ATARI_FW_MINOR} * 256 + ${ATARI_FW_PATCH}")
+  add_executable(atari_sio_updater sio_update_main.c sio_disk.c atr.c fw_update.c
+    native_usb/usb_hcd.c native_usb/midi_desc.c native_usb/otg_midi.c)
+  target_include_directories(atari_sio_updater PRIVATE native_usb)
+  target_compile_definitions(atari_sio_updater PRIVATE ATARI_USB_SCALE=1 ATARI_SD_DISK=1
+    ATARI_DISK_WRITE=$<BOOL:${ATARI_DISK_WRITE}> ATARI_UPDATE_FLASH=$<BOOL:${ATARI_UPDATE_FLASH}>
+    ATARI_FW_MAJOR=${ATARI_FW_MAJOR} ATARI_FW_MINOR=${ATARI_FW_MINOR} ATARI_FW_PATCH=${ATARI_FW_PATCH}
+    PICO_CRT0_IMAGE_TYPE_TBYB=1)
+  target_link_libraries(atari_sio_updater PRIVATE pico_stdlib pico_multicore hardware_uart hardware_resets
+    pico_fatfs pico_flash pico_bootrom pico_sha256 boot_uf2_headers)
+  pico_enable_stdio_uart(atari_sio_updater 0)
+  pico_enable_stdio_usb(atari_sio_updater 0)
+  pico_set_binary_version(atari_sio_updater MAJOR ${ATARI_FW_MAJOR} MINOR ${ATARI_ROM_MINOR})
+  pico_hash_binary(atari_sio_updater)
+  pico_add_extra_outputs(atari_sio_updater)
+endif()
