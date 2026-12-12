@@ -57,3 +57,5 @@ Next: inspect Terpin's public-domain assembly API and tokenized BASIC recorder f
 ## MIDI Master — research candidate
 
 [Application inventory, disk integrity findings and porting opportunities](reference/midimaster/README.md). The earlier two copies show systematic sector corruption; replacement MIDI Master(2).atr passes all eight application XEX structure checks. Runtime validation remains pending. [Atarimania original title entry](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-midi-master-18625). [Page 6 operating guide](https://www.page6.org/pd_lib/page6/pd_midimaster.htm) provides a valuable historical design reference.
+
+[MIDI Master II (1992)](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-midi-master-ii-41079) is a later release. Supplied image differs from the intact MIDI Master only at ATR header offset 15; all 23 files identical. See [comparison and licensing notes](reference/midimaster/README.md). No separate port necessary for these copies.

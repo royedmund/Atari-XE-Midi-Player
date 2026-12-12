@@ -12,7 +12,7 @@ Maintained index of gathered tools, applications, source, disk images and resear
 
 ## Supplied disk inventory — verified locally
 
-Fourteen catalogued ATR files represent nine unique images (including five duplicate copies). The following SHA-256 values, lengths and DOS-style directory names were checked against those files in this session. Duplicate names refer to byte-identical content. Keep original files privately; this repository does not host the ATRs, historical applications or demo music. DOS directory inspection is not a boot test or proof of every file chain.
+Fifteen catalogued ATR files represent ten distinct byte-level images (including five exact duplicate copies); MIDI Master II and the intact MIDI Master differ only in an ATR header byte, not in disk-sector content. The following SHA-256 values, lengths and DOS-style directory names were checked against those files in this session. Duplicate names refer to byte-identical content. Keep original files privately; this repository does not host the ATRs, historical applications or demo music. DOS directory inspection is not a boot test or proof of every file chain.
 
 | Original filename and aliases | Bytes | SHA-256 |
 |---|---:|---|
@@ -20,6 +20,7 @@ Fourteen catalogued ATR files represent nine unique images (including five dupli
 | Midi Interface.atr | 92176 | `cf8a008c5f3066d704169d145d42a193fb0ffd4206de01e5dd68a74ff2d8e7c7` |
 | Midi Master.atr; Midi Master(1).atr (damaged) | 92176 | `3fcb5acb22a1f706a532c9295969d5cffbcae3480fc6465fb88d8f983808df60` |
 | MIDI Master(2).atr (preferred research copy; structural checks passed) | 92176 | `0d85356945095384d2ec47dc58c42f1e0e5d791e6fb8e45ddcf07bffc0f43da3` |
+| MIDI Master II.atr (identical sector data to intact MIDI Master; header differs) | 92176 | `89458693b19c565c85b9b25716f11b1e01f20456c834fdbe159eeb03e7025c0a` |
 | Midi Music System -basic.atr; Midi Music System -basic(1).atr | 92176 | `6ed82a6f0f4bf5450c37a1ca5af43ee1e5c2fb7b636887aa714076c3057a95ff` |
 | Midi Pattern Editor 2.3.atr | 133136 | `d2b389ee58a65fc2b709425597a0958b852ba891e8da53cf68a78fddc400a91d` |
 | Midi Sequencer.atr; Midi Sequencer(1).atr | 133136 | `1afede9eb7514bc160e15081a874f19033232926c3988c95502cb4e0429e54ce` |
@@ -95,3 +96,5 @@ Add discoveries with link or private filename, original author, licence status, 
 - [MIDITrack III Track Stripper — decoded BASIC and raw disk format research](../atari/basic/reference/mt3strip/README.md). Duplicate ATR checksum confirmed; cross-checked against earlier MT3 image. [Atari BASIC token table](https://slackware.uk/~urchlay/repos/bw-atari8-tools/tree/bas.h?h=0.2.1&id=d4942ad6efac89f7228264d8c124c0ae9c47245f) and [atariconv](https://github.com/mistalro/atariconv) are additional BASIC research resources.
 
 - [MIDI Master — application inventory, disk corruption finding and historical manuals](../atari/basic/reference/midimaster/README.md). Earlier copies damaged; replacement MIDI Master(2).atr passes XEX structural checks. Runtime testing pending. [Atarimania original title entry](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-midi-master-18625).
+
+- [MIDI Master II (1992)](https://www.atarimania.com/games/atari-400-800-xl-xe-utilities-midi-master-ii-41079) — Gralin International re-release, commercial as catalogued. Supplied ATR contains identical disk data to the good MIDI Master copy; see [comparison](../atari/basic/reference/midimaster/README.md#midi-master-ii-1992--supplied-image-comparison).
