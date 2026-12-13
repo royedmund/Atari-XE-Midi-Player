@@ -220,3 +220,7 @@ External projects are references only unless applicable permissions and integrat
 ## Four-drive starter set — prepared offline
 
 [Disk preparation, manifest and reproduction instructions](docs/four-drive-starter.md) for BOOT.ATR, DEV.ATR, MUSIC.ATR and WORK.ATR. Host structure checks passed; emulator and physical multi-drive operation remain unverified. The private ATR binaries are not in GitHub; firmware remains D1-only.
+
+## Additional Atari project research
+
+See [development, storage and tracker references](docs/atari-project-references.md) for the eight reviewed projects, the RMT upstream migration, licensing boundaries and suggested development order. These are reference-only; no changes to the experimental file-transfer firmware.
