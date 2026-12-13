@@ -9,6 +9,9 @@
 #ifdef ATARI_SD_DISK
 #include "sio_disk.h"
 #include "fw_update.h"
+#ifdef ATARI_FILE_TRANSFER
+#include "sio_xfer.h"
+#endif
 #ifdef ATARI_SD_PLAYER
 #include "sd_player.h"
 #endif
@@ -195,12 +198,18 @@ int main(void)
             checksum(frame, 4) != frame[4])
             continue;
 #ifdef ATARI_SD_DISK
-        if (frame[0] == 0x31) {
+        if (frame[0] == 0x31
+#ifdef ATARI_FOUR_DRIVES
+            || (frame[0]>=0x32 && frame[0]<=0x34)
+#endif
+        ) {
+            unsigned unit=frame[0]-0x30;
+            if(!sio_disk_unit_mounted(unit))continue;
             /* Allow read/status during maintenance so a failed host session can reload PICOUPD; forbid writes. */
             if (fw_busy() && (frame[1]==0x50 || frame[1]==0x57)) { sleep_us(1000); if(gpio_get(CMD_PIN)) send_byte(0x4e); continue; }
-            if (sio_disk_mounted()) {
+            if (sio_disk_unit_mounted(unit)) {
                 sleep_us(1000);
-                if (gpio_get(CMD_PIN)) sio_disk_command(frame[1], (uint16_t)(frame[2] | ((uint16_t)frame[3]<<8)));
+                if (gpio_get(CMD_PIN)) sio_disk_unit_command(unit,frame[1], (uint16_t)(frame[2] | ((uint16_t)frame[3]<<8)));
             }
             continue;
         }
@@ -208,6 +217,18 @@ int main(void)
         if (frame[0] != MIDI_DEVICE) continue;
         sleep_us(1000);
         if (!gpio_get(CMD_PIN)) continue;
+#ifdef ATARI_FILE_TRANSFER
+        if(frame[1]>=0x60 && frame[1]<=0x65){
+            if(fw_busy() || (usb_status()==USB_PLAYING && frame[1]!=0x65)){
+                send_byte(0x4e);continue;
+            }
+            sio_xfer_command(frame[1],(uint16_t)(frame[2]|((uint16_t)frame[3]<<8)));
+            continue;
+        }
+        if(sio_xfer_active() && (frame[1]==0x47 || frame[1]==0x50 || frame[1]==0x43)){
+            send_byte(0x4e);continue;
+        }
+#endif
         if (frame[1]==0x46 || frame[1]==0x47 || frame[1]==0x48 || frame[1]==0x4a) {
             uint8_t fw[16];
             uint16_t aux=(uint16_t)(frame[2]|((uint16_t)frame[3]<<8));
