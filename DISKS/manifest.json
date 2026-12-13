@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "description": "Private starter master images and archived candidates; not the live SD card.",
+  "images": {
+    "BOOT.ATR": {
+      "bytes": 92176,
+      "sha256": "d5726f7bb26367778955d501c5ef4748f1159c7d80033c669393e5d97385f91d",
+      "free_250_byte_blocks": 83,
+      "write_protected": true,
+      "file_count": 12,
+      "files": {
+        "DOSXE.SYS": 14224,
+        "RDRIVER.SYS": 212,
+        "AUTORUN.SYS": 96,
+        "PICOUPD.XEX": 1972,
+        "MIDITEST.BAS": 552,
+        "MIDIPLAY.XEX": 5747,
+        "MCPMATE.XEX": 19849,
+        "DOSPROBE.XEX": 1244,
+        "TEST.MID": 53,
+        "PICOSD.DRV": 461,
+        "MCPPICO.XEX": 7289,
+        "MIDIPICO.XEX": 9633
+      }
+    },
+    "DEV.ATR": {
+      "bytes": 92176,
+      "sha256": "8ea47c093e3bd7c09cc7dd812134241fbe28c48452be7984e86577922a57a234",
+      "free_250_byte_blocks": 274,
+      "write_protected": false,
+      "file_count": 9,
+      "files": {
+        "MIDIMON.XEX": 4361,
+        "PICOUPD.XEX": 1972,
+        "DOSPROBE.XEX": 1244,
+        "PICOSD.DRV": 461,
+        "MIDITEST.BAS": 552,
+        "MIDIDEMO.LST": 2185,
+        "MIDILIB.LST": 1651,
+        "MIDISD.LST": 2218,
+        "README.TXT": 252
+      }
+    },
+    "MUSIC.ATR": {
+      "bytes": 92176,
+      "sha256": "28b3b1792c857f50519e71ac787bf36f5a5a7d39f1e395cfaab4a26f398c351f",
+      "free_250_byte_blocks": 341,
+      "write_protected": false,
+      "file_count": 3,
+      "files": {
+        "CHORDS.MID": 136,
+        "README.TXT": 183,
+        "SCALE.MID": 100
+      }
+    },
+    "WORK.ATR": {
+      "bytes": 92176,
+      "sha256": "8c77379311c758f961316cea62fa73bff658ae20b2333609804d17897c861a44",
+      "free_250_byte_blocks": 343,
+      "write_protected": false,
+      "file_count": 2,
+      "files": {
+        "DISKTEST.LST": 66,
+        "README.TXT": 120
+      }
+    },
+    "archive/BOOT-KEYS.ATR": {
+      "bytes": 92176,
+      "sha256": "7902a0d07b25caafd9873fc86037e9198c79b7c8deb234615bd5753fbfc5fea1",
+      "write_protected": false,
+      "free_250_byte_blocks": 83,
+      "file_count": 12,
+      "files": {
+        "DOSXE.SYS": 14224,
+        "RDRIVER.SYS": 212,
+        "AUTORUN.SYS": 96,
+        "PICOUPD.XEX": 1972,
+        "MIDITEST.BAS": 552,
+        "MIDIPLAY.XEX": 5747,
+        "MCPMATE.XEX": 19849,
+        "DOSPROBE.XEX": 1244,
+        "TEST.MID": 53,
+        "PICOSD.DRV": 461,
+        "MCPPICO.XEX": 7289,
+        "MIDIPICO.XEX": 9633
+      }
+    },
+    "archive/BOOT-MCPPICO.ATR": {
+      "bytes": 92176,
+      "sha256": "2c2f3ae1d6484e7c6d623ab090e3619b94be19dacbbeb75313584f85e7e239ad",
+      "write_protected": false,
+      "free_250_byte_blocks": 123,
+      "file_count": 11,
+      "files": {
+        "DOSXE.SYS": 14224,
+        "RDRIVER.SYS": 212,
+        "AUTORUN.SYS": 96,
+        "PICOUPD.XEX": 1972,
+        "MIDITEST.BAS": 552,
+        "MIDIPLAY.XEX": 5747,
+        "MCPMATE.XEX": 19849,
+        "DOSPROBE.XEX": 1244,
+        "TEST.MID": 53,
+        "PICOSD.DRV": 461,
+        "MCPPICO.XEX": 7289
+      }
+    },
+    "archive/BOOT-METER.ATR": {
+      "bytes": 92176,
+      "sha256": "7d245300a2818a2ea628a1b72e3578512686193c98a7f1db0743e484f0899ced",
+      "write_protected": false,
+      "free_250_byte_blocks": 87,
+      "file_count": 12,
+      "files": {
+        "DOSXE.SYS": 14224,
+        "RDRIVER.SYS": 212,
+        "AUTORUN.SYS": 96,
+        "PICOUPD.XEX": 1972,
+        "MIDITEST.BAS": 552,
+        "MIDIPLAY.XEX": 5747,
+        "MCPMATE.XEX": 19849,
+        "DOSPROBE.XEX": 1244,
+        "TEST.MID": 53,
+        "PICOSD.DRV": 461,
+        "MCPPICO.XEX": 7289,
+        "MIDIPICO.XEX": 8749
+      }
+    },
+    "archive/BOOT-MIDIMON.ATR": {
+      "bytes": 92176,
+      "sha256": "55cd695a90086f94b3a5b5454c3e731751b70f47a2faeeff6fa3d914a07d2a99",
+      "write_protected": false,
+      "free_250_byte_blocks": 64,
+      "file_count": 13,
+      "files": {
+        "DOSXE.SYS": 14224,
+        "RDRIVER.SYS": 212,
+        "AUTORUN.SYS": 96,
+        "PICOUPD.XEX": 1972,
+        "MIDITEST.BAS": 552,
+        "MIDIPLAY.XEX": 5747,
+        "MCPMATE.XEX": 19849,
+        "DOSPROBE.XEX": 1244,
+        "TEST.MID": 53,
+        "PICOSD.DRV": 461,
+        "MCPPICO.XEX": 7289,
+        "MIDIPICO.XEX": 9633,
+        "MIDIMON.XEX": 4361
+      }
+    },
+    "archive/BOOT-MIDIPICO.ATR": {
+      "bytes": 92176,
+      "sha256": "21367847c6c12fad87c08c8d29eb9ef591e91aa5582ac7451286b7bd7b758cd1",
+      "write_protected": false,
+      "free_250_byte_blocks": 92,
+      "file_count": 12,
+      "files": {
+        "DOSXE.SYS": 14224,
+        "RDRIVER.SYS": 212,
+        "AUTORUN.SYS": 96,
+        "PICOUPD.XEX": 1972,
+        "MIDITEST.BAS": 552,
+        "MIDIPLAY.XEX": 5747,
+        "MCPMATE.XEX": 19849,
+        "DOSPROBE.XEX": 1244,
+        "TEST.MID": 53,
+        "PICOSD.DRV": 461,
+        "MCPPICO.XEX": 7289,
+        "MIDIPICO.XEX": 7289
+      }
+    },
+    "archive/BOOT-PANEL.ATR": {
+      "bytes": 92176,
+      "sha256": "147bd679e6d3f2849d973e3a77473891ffb1b312c7b05f503ded6ff0a731edc1",
+      "write_protected": false,
+      "free_250_byte_blocks": 83,
+      "file_count": 12,
+      "files": {
+        "DOSXE.SYS": 14224,
+        "RDRIVER.SYS": 212,
+        "AUTORUN.SYS": 96,
+        "PICOUPD.XEX": 1972,
+        "MIDITEST.BAS": 552,
+        "MIDIPLAY.XEX": 5747,
+        "MCPMATE.XEX": 19849,
+        "DOSPROBE.XEX": 1244,
+        "TEST.MID": 53,
+        "PICOSD.DRV": 461,
+        "MCPPICO.XEX": 7289,
+        "MIDIPICO.XEX": 9593
+      }
+    },
+    "archive/DEV-TRANSFER.ATR": {
+      "bytes": 92176,
+      "sha256": "aee339844c55a5dd92d62cd23628d6932c06e698d7476405c8df849067d3c59a",
+      "write_protected": false,
+      "free_250_byte_blocks": 255,
+      "file_count": 11,
+      "files": {
+        "MIDIMON.XEX": 4361,
+        "PICOUPD.XEX": 1972,
+        "DOSPROBE.XEX": 1244,
+        "PICOSD.DRV": 461,
+        "MIDITEST.BAS": 552,
+        "MIDIDEMO.LST": 2185,
+        "MIDILIB.LST": 1651,
+        "MIDISD.LST": 2218,
+        "README.TXT": 252,
+        "IMPORT2.XEX": 1976,
+        "EXPORT2.XEX": 1888
+      }
+    }
+  }
+}

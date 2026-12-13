@@ -18,7 +18,7 @@ def smf(chords, duration):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("output", type=Path)
+    p.add_argument("output", type=Path, nargs="?", default=ROOT / "DISKS/staging/seed")
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=False)
     for d in ("DEV", "MUSIC", "WORK"):

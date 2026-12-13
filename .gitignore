@@ -8,3 +8,10 @@ build/
 build-*/
 *.upd
 *.UPD
+
+# Local/private ATR images (including DOS XE-derived boot sectors).
+*.[aA][tT][rR]
+# Explicitly cleared, redistributable images only.
+!DISKS/public/**/*.[aA][tT][rR]
+/DISKS/staging/*
+!/DISKS/staging/README.md

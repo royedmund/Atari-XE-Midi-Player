@@ -82,7 +82,7 @@ def make_data(template, files, vol):
 def atascii(text):return ('\x9b'.join(text.strip().splitlines())+'\x9b').encode('latin-1')
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('boot',type=Path);p.add_argument('monitor',type=Path);p.add_argument('output',type=Path);p.add_argument('--seed',type=Path,default=Path(__file__).parent/'seed');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('boot',type=Path);p.add_argument('monitor',type=Path);p.add_argument('output',type=Path,nargs='?',default=Path(__file__).resolve().parents[1]/'DISKS/staging/four-drive');p.add_argument('--seed',type=Path,default=Path(__file__).resolve().parents[1]/'DISKS/staging/seed');a=p.parse_args()
     boot=read_image(a.boot); mon=read_image(a.monitor); bf,_=inspect(boot); mf,_=inspect(mon)
     # Preserve every sector of the keyboard-enabled boot source. Only header protection changes.
     boot[15]|=1

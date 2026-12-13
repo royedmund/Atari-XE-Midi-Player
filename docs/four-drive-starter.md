@@ -19,8 +19,8 @@ Input images from the operator's previous downloads:
 
 From repository root, with the above files available locally, run separate single-line commands in PowerShell:
 
-    python tools/make_four_drive_seed.py four-drive-seed
-    python tools/build_disks.py BOOT-KEYS.ATR BOOT-MIDIMON.ATR four-drive-output --seed four-drive-seed
+    python tools/make_four_drive_seed.py DISKS/staging/seed
+    python tools/build_disks.py DISKS/archive/BOOT-KEYS.ATR DISKS/archive/BOOT-MIDIMON.ATR DISKS/staging/four-drive --seed DISKS/staging/seed
 
 Alternatively supply the original starter ZIP's seed directory to the second command. The original reconstruction script was verified locally against that seed directory, reproducing all four images and manifest byte-for-byte. The repository seed helper derives the same test content from current BASIC sources and original note sequences; later source edits may change hashes. Compare generated manifest with the reference; the newly added seed helper has not yet been independently executed in this sync. The builder is narrowly scoped, assertion-based and not a general DOS XE formatter; run ordinary Python (not -O) and never use live disks or untrusted inputs. It refuses to overwrite existing ATRs. Preserve original boot disks separately.
 
@@ -28,4 +28,4 @@ Alternatively supply the original starter ZIP's seed directory to the second com
 
 Host checks covered file maps, directory chains, sector labels, allocation bitmaps and payloads. Original demo MIDI files use SMF format 0, 96 PPQN. Emulator and physical runtime validation of this set remain pending. Use Altirra D1-D4 to test directory reads, ENTER D2:MIDIDEMO.LST, ENTER D4:DISKTEST.LST, SAVE D4:DISKTEST.BAS, then cold boot and LOAD to confirm persistence. Do not run the updater during a disk test. Native SIO MIDI commands require the Pico or a mock.
 
-Main firmware remains D1-only; four-drive firmware and per-drive access policy are future development. Current playback reads FAT32 /MIDI, not MUSIC.ATR: copy the original demos from the seed MUSIC directory to /MIDI separately if desired. Keep the existing working BOOT.ATR backed up; never overwrite a newer version or unsaved work. Power down before exchanging SD. No firmware changes in this checkpoint.
+Main firmware remains D1-only; the experimental file-transfer-v040 branch implements four-drive firmware and per-drive access policy, with physical validation pending. All future disk builds belong in [DISKS](../DISKS/README.md). Current playback reads FAT32 /MIDI, not MUSIC.ATR: copy the original demos from the seed MUSIC directory to /MIDI separately if desired. Keep the existing working BOOT.ATR backed up; never overwrite a newer version or unsaved work. Power down before exchanging SD. No firmware changes in this checkpoint.

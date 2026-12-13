@@ -32,7 +32,7 @@ No TinyUSB or SD card is required for this test. See the [V0.2 validation record
 
 On 12 December 2026 AEDT, the operator compiled and flashed the combined disk/MIDI target, then successfully booted DOS XE V1.00 from BOOT.ATR on FAT32 MicroSD. The supplied bench photograph shows the DOS XE 1988 version 01.00 main menu on a Sony Trinitron. The initial mount failure was isolated by temporary local LED diagnostics (mount failure flashes the LED every 250 ms; success leaves it steady). The exact cause of the initial mount failure was not established. Directory access, BASIC loading and initial writes subsequently passed; see the V0.3.4 milestone below. See [boot disk setup](docs/boot-disk.md) and [session checkpoint](docs/session-checkpoint.md).
 
-## Agreed four-drive layout — V0.4 planned
+## Agreed four-drive layout — V0.4 experimental
 
 | Drive | ATR image | Purpose | Planned access |
 |---|---|---|---|
@@ -41,7 +41,7 @@ On 12 December 2026 AEDT, the operator compiled and flashed the combined disk/MI
 | D3: | MUSIC.ATR | MIDI files and compositions | Read/write |
 | D4: | WORK.ATR | General-purpose writable storage | Read/write |
 
-All four images reside at the FAT32 root. Start with 720 x 128-byte geometry; larger images are a later milestone. Only D1: is currently implemented. Altirra x64 on Windows 11 Pro is the development and ATR preparation environment; use ready-to-run disk images and short physical-hardware tests rather than lengthy manual BASIC entry. See [storage plan](docs/storage.md).
+All four images reside at the FAT32 root. Start with 720 x 128-byte geometry; larger images are a later milestone. Main V0.3.9 implements D1; the experimental [file-transfer-v040 branch](https://github.com/royedmund/Atari-XE-Midi-Player/tree/file-transfer-v040) implements D1–D4 and IMPORT2/EXPORT2, pending hardware validation. Altirra x64 on Windows 11 Pro is the development and ATR preparation environment; use ready-to-run disk images and short physical-hardware tests rather than lengthy manual BASIC entry. See [storage plan](docs/storage.md).
 
 ## Atari-initiated firmware updates — V0.3.3 hardware milestone
 
@@ -93,7 +93,7 @@ The four physical cursor keys work without CTRL: `-` up, `=` down, `+` left and 
 
 ## Proposed next milestone — native MIDIMON
 
-Prioritise live USB MIDI input and a native Atari monitor before composition/recording; see [MIDIMON proposal](docs/midimon-roadmap.md). The proposed V0.4.0 designation would reprioritise the earlier V0.4 four-drive storage milestone, not remove it. No new monitor firmware implemented yet.
+Prioritise live USB MIDI input and a native Atari monitor before composition/recording; see [MIDIMON proposal](docs/midimon-roadmap.md). The proposed V0.4.0 designation would reprioritise the earlier V0.4 four-drive storage milestone, not remove it. An experimental monitor is implemented on midimon-v040, paused pending file-transfer commissioning.
 
 ## MiDi PICO BASIC developer toolkit
 
@@ -219,7 +219,11 @@ External projects are references only unless applicable permissions and integrat
 
 ## Four-drive starter set — prepared offline
 
-[Disk preparation, manifest and reproduction instructions](docs/four-drive-starter.md) for BOOT.ATR, DEV.ATR, MUSIC.ATR and WORK.ATR. Host structure checks passed; emulator and physical multi-drive operation remain unverified. The private ATR binaries are not in GitHub; firmware remains D1-only.
+[Disk preparation, manifest and reproduction instructions](docs/four-drive-starter.md) for BOOT.ATR, DEV.ATR, MUSIC.ATR and WORK.ATR. Host structure checks passed; emulator and physical multi-drive operation remain unverified. Private images are organised locally under DISKS; Git tracks the catalogue and validation tools. Main firmware remains D1-only; the separate file-transfer-v040 branch implements experimental four-drive support, pending hardware validation.
+
+## DISKS — disk image library
+
+[Disk library, manifest and validation workflow](DISKS/README.md). All future disk images and updates are staged, validated, archived and promoted here. Private DOS XE-derived images stay local; only cleared redistributable images belong in DISKS/public. The SD-card root layout is unchanged.
 
 ## Additional Atari project research
 

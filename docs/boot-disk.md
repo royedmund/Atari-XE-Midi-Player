@@ -72,4 +72,8 @@ The V0.3.4 SAVE created a native tokenised MIDITEST.BAS on the disk. Next cold b
 
 ## Four-drive starter set — prepared offline
 
-[Disk preparation, manifest and reproduction instructions](four-drive-starter.md) for BOOT.ATR, DEV.ATR, MUSIC.ATR and WORK.ATR. Host structure checks passed; emulator and physical multi-drive operation remain unverified. The private ATR binaries are not in GitHub; firmware remains D1-only.
+[Disk preparation, manifest and reproduction instructions](four-drive-starter.md) for BOOT.ATR, DEV.ATR, MUSIC.ATR and WORK.ATR. Host structure checks passed; emulator and physical multi-drive operation remain unverified. Private images are organised locally under DISKS; Git tracks the catalogue and validation tools. Main firmware remains D1-only; the separate file-transfer-v040 branch implements experimental four-drive support, pending hardware validation.
+
+## Disk library
+
+All new ATR outputs belong under [DISKS/staging](../DISKS/README.md). Keep private boot images and archived versions local, then deploy a selected image to the SD root as BOOT.ATR. Existing DOS 2.0S examples are historical; use the explicit output argument to direct new builds to staging.
